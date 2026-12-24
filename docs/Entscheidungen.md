@@ -11,7 +11,7 @@ Festlegungen hier haben Vorrang vor dem Projektbriefing.
 
 ## Farben
 - Grund `#0B0D0E`, Land `#14181B`–`#161B1F`, Küstenlinie `#353E44`–`#3C474E`
-- Text `#ECE8E1`, Sekundärtext `#8C9397`, leise Labels `#5E666B`
+- Text `#ECE8E1`, Sekundärtext `#8C9397`, leise Labels `#7D858A` (bis 24.12.2026 `#5E666B`, zu dunkel)
 - Akzent Gletscher `#A9C4C4`, nur für aktive Zustände und Markierungen
 
 ## Schriften
@@ -94,7 +94,8 @@ Festlegungen hier haben Vorrang vor dem Projektbriefing.
 - **Blättern in der Großansicht:** Jeder Tipp zählt, auch während eines Wechsels oder beim Öffnen: Der Zähler springt sofort mit, gezeigt wird gleich das Ziel (Zwischenbilder werden übersprungen). Gehaltene Pfeiltaste blättert weiter Bild für Bild. Beim Wischen folgt das Bild dem Finger; geblättert wird ab 50 px oder per kurzem Schnipsen, sonst gleitet es zurück. Bei reduzierter Bewegung wechselt das Bild erst beim Loslassen.
 - **Vorschau beim Teilen:** Open-Graph-Angaben im Kopf aller sechs Hauptseiten, ein gemeinsames Bild `images/share/preview.jpg` (1200 × 630, JPEG ohne Metadaten, Neist Point). Adressen darin sind bewusst vollständig (`https://nicolasnovotny.de/…`), Ausnahme von „alle Pfade relativ“. Alle Alben und Collections zeigen dieselbe Vorschau, weil die Dienste kein JavaScript ausführen; eigene Vorschauen bräuchten eine eigene HTML-Datei pro Album.
 - **Fehlerseite:** `404.html` + `css/notfound.css`, Höhenlinien ohne Marker, Links zu Startseite, Collections und Karte. Alle Pfade beginnen mit `/`, weil GitHub Pages die Seite auch unter `/ordner/seite` ausliefert. Kopf- und Fußzeile bei Änderungen hier mitziehen.
-- **Offen:** Verlauf im Hero animiert seine Höhe, Wischen nach Zwei-Finger-Zoom, Content-Security-Policy, Kontrast der leisen Labels.
+- **Kontrast der leisen Labels:** `--color-text-3` von `#5E666B` (ca. 3 : 1) auf `#7D858A` angehoben, damit Kleintext auf allen dunklen Flächen mindestens 4,5 : 1 erreicht. Kartentexte (Meere, Gradnetz, Pfadleiste, Hinweis) nutzen jetzt dieselbe Farbe statt eigener Grautöne. Nicht dunkler machen.
+- **Offen:** Verlauf im Hero animiert seine Höhe, Wischen nach Zwei-Finger-Zoom, Content-Security-Policy.
 
 ## Albumseite (15.10.2026)
 - Kopf zweispaltig: links Label (Album-Nr. + Koordinaten) und Titel in Geist 200, rechts Kurztext, Steckbrief in Mono (Land · Region · Bilder) und „Zurück zur Karte“ (→ `karte.html?ort=<id>`) / „Alle Alben“

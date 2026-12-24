@@ -27,7 +27,7 @@
   --color-coast-2: #3C474E;
   --color-text: #ECE8E1;         /* Text */
   --color-text-2: #8C9397;       /* Sekundärtext */
-  --color-text-3: #5E666B;       /* leise Labels */
+  --color-text-3: #7D858A;       /* leise Labels – mind. 4,5:1 auf allen dunklen Flächen */
   --color-accent: #A9C4C4;       /* Gletscher – nur aktive Zustände und Markierungen */
   --color-grid: #192026;         /* Gradnetz der Karte */
   --color-panel: rgba(11, 13, 14, 0.85);   /* Kästen über der Karte */
