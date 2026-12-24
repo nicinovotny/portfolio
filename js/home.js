@@ -28,6 +28,8 @@ const narrowQuery = matchMedia('(max-width: 47.99rem)');   // Handy: focusMobile
 const hero = document.querySelector('[data-hero]');
 const el = {
   slides: hero.querySelector('[data-hero-slides]'),
+  shades: hero.querySelector('[data-hero-shades]'),
+  shadesTop: hero.querySelector('[data-hero-shades-top]'),
   caption: hero.querySelector('[data-hero-caption]'),
   label: hero.querySelector('[data-hero-label]'),
   title: hero.querySelector('[data-hero-title]'),
@@ -43,7 +45,7 @@ const el = {
 };
 
 let picks = [];           // je Collection: { collection, entry, image, focus, focusMobile, counts }
-let slides = [];          // { root, img, attrs, loaded }
+let slides = [];          // { root, img, shades, attrs, loaded }
 let dots = [];
 let current = -1;
 let changeId = 0;         // schützt vor überholten Wechseln bei schnellem Klicken
@@ -132,8 +134,30 @@ function buildSlides() {
     applyFocus(img, pick);
     root.append(img);
     el.slides.append(root);
-    return { root, img, attrs: coverAttrs(pick.entry, pick.image, { heightVh: 100, narrow: narrowQuery.matches }), loaded: false };
+    const shades = [createShade('bottom', el.shades), createShade('top', el.shadesTop)];
+    return { root, img, shades, attrs: coverAttrs(pick.entry, pick.image, { heightVh: 100, narrow: narrowQuery.matches }), loaded: false };
   });
+}
+
+function createShade(side, parent) {
+  const shade = document.createElement('div');
+  shade.className = `hero__shade hero__shade--${side}`;
+  parent.append(shade);
+  return shade;
+}
+
+/** Verläufe des Bildes an seine Helligkeit anpassen, dann auf sie überblenden (beim ersten Bild sofort) */
+async function showShades(index, id, initial) {
+  await Promise.all(slides[index].shades.map((shade) => applyScrim(shade, slides[index].img)));
+  if (id !== changeId) return;   // inzwischen wurde schon ein anderes Bild gewählt
+  // Alle Ebenen starten gemeinsam neu bei ihrer aktuellen Deckkraft: So ergeben sie auch bei schnellem Klicken
+  // zusammen immer 100 %, und der Verlauf wird zwischendurch nicht schwächer
+  const all = slides.flatMap((slide, i) => slide.shades.map((shade) => ({ shade, from: Number(getComputedStyle(shade).opacity), to: i === index ? 1 : 0 })));
+  for (const { shade, from, to } of all) {
+    shade.getAnimations().forEach((animation) => animation.cancel());
+    shade.classList.toggle('is-active', to === 1);
+    if (!initial && !reducedMotion && from !== to) shade.animate({ opacity: [from, to] }, { duration: FADE_DURATION * 1000, easing: 'ease' });
+  }
 }
 
 function buildDots() {
@@ -197,7 +221,7 @@ async function show(index, { initial = false } = {}) {
 
   await Promise.all([ready(slide.img), captionOut]);
   if (id !== changeId) return;   // inzwischen wurde schon ein anderes Bild gewählt
-  applyScrim(hero, slide.img);   // Verläufe an die Bildhelligkeit anpassen
+  showShades(index, id, initial);
   slides.forEach((s, i) => s.root.toggleAttribute('data-current', i === index));   // Quelle für den Übergang
   updateMeta(index);
 

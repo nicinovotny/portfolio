@@ -11,9 +11,6 @@
   overflow: hidden;
   background: var(--color-bg);
   touch-action: pan-y;     /* vertikal scrollen erlaubt, horizontal = wischen */
-  --scrim-top: 0.3;
-  --scrim-bottom: 0.3;
-  transition: --scrim-top 1.6s ease, --scrim-bottom 1.6s ease;
 }
 
 .hero__slides,
@@ -42,9 +39,28 @@
 /* Eigene Grafikebene nur für sichtbare Bilder – fünf große Bilder gleichzeitig kosten viel Speicher */
 .hero__slide.is-active img { will-change: transform; }
 
-/* Verlauf unten, damit Text auf jedem Bild lesbar bleibt */
-.hero__shade {
+/* Verläufe über dem Bild: Jedes Bild hat eigene, feste Verläufe (Stärke: js/scrim.js). Beim Wechsel ändert sich nur
+   die Deckkraft – das läuft ohne neues Layout und ohne Neuzeichnen. „plus-lighter“ zählt die beiden halb
+   durchsichtigen Ebenen genau zusammen, sonst würde es mitten in der Überblendung kurz heller. */
+.hero__shades {
   position: absolute;
+  inset: 0;
+  isolation: isolate;
+  pointer-events: none;
+}
+.hero__shades--top { z-index: 3; }
+
+.hero__shade {
+  --scrim-top: 0.3;
+  --scrim-bottom: 0.3;
+  position: absolute;
+  opacity: 0;
+  mix-blend-mode: plus-lighter;
+}
+.hero__shade.is-active { opacity: 1; }
+
+/* Verlauf unten, damit Text auf jedem Bild lesbar bleibt */
+.hero__shade--bottom {
   inset: auto 0 0 0;
   height: calc(55% + 20% * var(--scrim-bottom));
   /* unten kräftig, damit Titel, Zähler und Steuerung auf jedem Bild lesbar bleiben – bei hellen Bildern stärker */
@@ -53,21 +69,16 @@
     rgb(11 13 14 / calc(0.68 + 0.24 * var(--scrim-bottom))) 30%,
     rgb(11 13 14 / calc(0.22 + 0.4 * var(--scrim-bottom))) 65%,
     rgb(11 13 14 / 0) 100%);
-  pointer-events: none;
 }
 
 /* Leichter Verlauf oben, damit die Navigation auch auf hellem Himmel lesbar ist */
-.hero::before {
-  content: '';
-  position: absolute;
+.hero__shade--top {
   inset: 0 0 auto 0;
-  z-index: 3;
   height: calc(10rem + 4rem * var(--scrim-top));
   background: linear-gradient(to bottom,
     rgb(11 13 14 / calc(0.62 + 0.25 * var(--scrim-top))),
     rgb(11 13 14 / calc(0.28 + 0.3 * var(--scrim-top))) 50%,
     rgb(11 13 14 / 0));
-  pointer-events: none;
 }
 
 .hero__contours {
@@ -243,7 +254,7 @@
 
 /* Handy: Text über volle Breite, Steuerung darunter */
 @media (max-width: 47.99rem) {
-  .hero__shade { height: 75%; }
+  .hero__shade--bottom { height: 75%; }
 
   .hero__caption {
     right: var(--gutter);

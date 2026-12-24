@@ -73,7 +73,9 @@
     <!-- Hero: ein Bild pro Collection aus ihren Hero-Favoriten, wechselt stündlich (js/home.js) -->
     <section class="hero" data-hero aria-roledescription="Diashow" aria-label="Ausgewählte Collections">
       <div class="hero__slides" data-hero-slides></div>
-      <div class="hero__shade" aria-hidden="true"></div>
+      <!-- Verläufe unten und oben: je Bild eine Ebene, js/home.js füllt sie und blendet sie über -->
+      <div class="hero__shades" data-hero-shades aria-hidden="true"></div>
+      <div class="hero__shades hero__shades--top" data-hero-shades-top aria-hidden="true"></div>
 
       <!-- Höhenlinien oben rechts und Eckmarken – die „Instrumenten“-Rahmung -->
       <svg class="hero__contours" aria-hidden="true" viewBox="0 0 1280 800" preserveAspectRatio="xMaxYMin slice">
