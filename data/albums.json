@@ -99,6 +99,7 @@
       "region": "korea",
       "coords": { "lat": 37.57, "lon": 126.98 },
       "text": "Paläste zwischen Hochhäusern, Berge am Stadtrand und Gassen, die nachts erst richtig wach werden.",
+      "shareY": 50,
       "cover": 7,
       "images": [
         { "id": "06", "file": "seoul-2026-06.webp", "width": 1536, "height": 2048, "title": "Mond zwischen den Türmen", "alt": "Halbmond am blauen Himmel zwischen zwei gläsernen Hochhausfassaden im Abendlicht", "exif": { "camera": "Apple iPhone 15 Pro Max", "lens": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8", "focal": 15.7, "aperture": 2.8, "shutter": "1/307", "iso": 50, "film": null, "source": "file" } },
@@ -144,6 +145,7 @@
       "region": "switzerland",
       "coords": { "lat": 46.69, "lon": 7.86 },
       "text": "Rund um Interlaken: Gletscher, Wasserfälle und Täler, die so steil sind, dass die Sonne im Winter nur Stunden bleibt.",
+      "shareY": 50,
       "cover": 3,
       "images": [
         { "id": "01", "file": "bernese-oberland-2026-01.webp", "width": 1600, "height": 2400, "title": "Corvette am Sustenpass", "alt": "Gelbe Corvette von oben in einer Passkurve, dahinter dunstige Berghänge im Abendlicht", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 52.7, "aperture": 2.8, "shutter": "1/800", "iso": 200, "film": null, "source": "file" } },
@@ -202,6 +204,7 @@
       "region": "norway",
       "coords": { "lat": 60.39, "lon": 5.32 },
       "text": "Bunte Holzhäuser am Hafen, sieben Berge rundherum und Regen, der zum Licht gehört.",
+      "shareY": 50,
       "cover": 13,
       "images": [
         { "id": "01", "file": "bergen-2026-01.webp", "width": 2400, "height": 1600, "title": "Bryggen", "alt": "Bunte Holzhäuser der Bryggen am Hafen von Bergen, dahinter Häuser am bewaldeten Hang", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 132, "aperture": 8, "shutter": "1/1000", "iso": 640, "film": null, "source": "file" } },
@@ -284,6 +287,7 @@
       "region": "iceland",
       "coords": { "lat": 64.25, "lon": -15.21 },
       "text": "Der Südosten rund um Höfn: Gletscherzungen, schwarze Strände und Berge, die direkt aus dem Meer steigen.",
+      "shareY": 50,
       "cover": 0,
       "images": [
         { "id": "01", "file": "iceland-2025-01.webp", "width": 2400, "height": 1601, "medium": true, "title": "Polarlicht über dem Vestrahorn", "alt": "Grünes Polarlicht und Sterne über den dunklen Gipfeln des Vestrahorn und verschneiten Dünen", "exif": { "camera": "Sony α7R III", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 14, "aperture": 2.8, "shutter": "5", "iso": 5000, "film": null, "source": "file" } },
@@ -311,6 +315,7 @@
       "region": "korea",
       "coords": { "lat": 37.57, "lon": 126.98 },
       "text": "Die erste Reise nach Seoul: Hochhausschluchten, Märkte und der Han-Fluss bei Nacht.",
+      "shareY": 50,
       "cover": 13,
       "images": [
         { "id": "01", "file": "seoul-2025-01.webp", "width": 2400, "height": 1601, "title": "Brücken im Abendrot", "alt": "Brücken über den Han vor Hochhäusern und Bergen im Abendrot, rechts eine Kiefer", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 4, "shutter": "1/80", "iso": 640, "film": null, "source": "file" } },
@@ -340,6 +345,7 @@
       "region": "switzerland",
       "coords": { "lat": 46.02, "lon": 7.75 },
       "text": "Am Fuß des Matterhorns: Viertausender, Gletscher und Bergseen, in denen sich die Gipfel spiegeln.",
+      "shareY": 50,
       "cover": 5,
       "images": [
         { "id": "01", "file": "zermatt-2025-01.webp", "width": 2400, "height": 1600, "title": "Zahnradbahn in der Blumenwiese", "alt": "Rote Zahnradbahn zwischen gelben Trollblumen, dahinter vergletscherte Gipfel und Quellwolken", "exif": { "camera": "Sony α7R III", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 17.4, "aperture": 2.8, "shutter": "1/2000", "iso": 100, "film": null, "source": "file" } },
@@ -364,6 +370,7 @@
       "region": "dolomites",
       "coords": { "lat": 46.54, "lon": 12.14 },
       "text": "Rund um Cortina: Drei Zinnen, Pässe über der Baumgrenze und Wolken, die an den Felswänden hängen.",
+      "shareY": 50,
       "cover": 1,
       "images": [
         { "id": "01", "file": "cortina-2025-01.webp", "width": 2400, "height": 1600, "title": "Rast im Abendlicht", "alt": "Zwei Personen als Silhouette auf einer Bergwiese vor Gipfeln im Abenddunst", "exif": { "camera": "Fujifilm X100VI", "lens": null, "focal": 23, "aperture": 2.8, "shutter": "1/280", "iso": 500, "film": null, "source": "file" } },
@@ -385,6 +392,7 @@
       "region": "germany",
       "coords": { "lat": 50.92, "lon": 14.1 },
       "text": "Sandsteintürme über dem Elbtal, Schluchten und Morgennebel.",
+      "shareY": 50,
       "cover": 0,
       "images": [
         { "id": "01", "file": "saxon-switzerland-2025-01.webp", "width": 2400, "height": 1601, "medium": true, "title": "Bastei im Morgenrot", "alt": "Basteibrücke zwischen Sandsteinfelsen im Herbstwald unter rosa Morgenhimmel", "exif": { "camera": "Sony α7R III", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 14.6, "aperture": 2.8, "shutter": "1/200", "iso": 320, "film": null, "source": "file" } },
@@ -416,6 +424,7 @@
       "region": "austria",
       "coords": { "lat": 47.27, "lon": 13.32 },
       "text": "Skitage im Salzburger Land: frisch präparierte Pisten, Pulver zwischen den Bäumen und klare Wintertage über dem Tal.",
+      "shareY": 50,
       "cover": 4,
       "images": [
         { "id": "01", "file": "kleinarl-2025-01.webp", "width": 2400, "height": 1600, "title": "Sonnenalm", "alt": "Volle Sonnenterrasse einer Skihütte im Schnee, dahinter das verschneite Dachsteinmassiv", "exif": { "camera": "Fujifilm X100VI", "lens": null, "focal": 23, "aperture": 2.8, "shutter": "1/2400", "iso": 250, "film": null, "source": "file" } },
@@ -471,6 +480,7 @@
       "region": "norway",
       "coords": { "lat": 68.2, "lon": 13.9 },
       "text": "Granitgipfel, die direkt aus dem Nordmeer steigen. Im Winter blaue Stunden, die den halben Tag dauern.",
+      "shareY": 50,
       "cover": 0,
       "images": [
         { "id": "01", "file": "lofoten-2024-01.webp", "width": 2400, "height": 1601, "medium": true, "title": "Blick vom Reinebringen", "alt": "Blick von oben auf Reine, Fjorde und schroffe Gipfel unter grauem Himmel", "exif": { "camera": "Sony α7R III", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 14, "aperture": 6.3, "shutter": "1/100", "iso": 200, "film": null, "source": "file" } },
@@ -501,6 +511,7 @@
       "region": "northern-europe",
       "coords": { "lat": 62, "lon": -6.9 },
       "text": "Achtzehn Inseln zwischen Island und Norwegen. Steilklippen, Nebel, der in Minuten kommt und geht, und ein Licht, das nie ganz hell wird.",
+      "shareY": 50,
       "cover": 6,
       "images": [
         { "id": "01", "file": "faroe-2024-01.webp", "width": 2400, "height": 1600, "title": "Grasdächer in Saksun", "alt": "Torfgedeckte Steinhäuser auf grüner Wiese, dahinter eine Bucht zwischen steilen Bergen", "exif": { "camera": "Sony α7R III", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 15.6, "aperture": 8, "shutter": "1/250", "iso": 100, "film": null, "source": "file" } },
@@ -526,6 +537,7 @@
       "region": "northern-europe",
       "coords": { "lat": 56.68, "lon": -5.1 },
       "text": "Highlands rund um Glencoe: nasse Täler, Nebel in den Hängen und Küsten, an denen der Atlantik anrollt.",
+      "shareY": 50,
       "cover": 8,
       "images": [
         { "id": "01", "file": "scotland-2024-01.webp", "width": 1601, "height": 2400, "title": "Eilean Donan Castle", "alt": "Burg Eilean Donan auf ihrer Insel im Loch, vorne unscharfe pinke Blüten", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 55.9, "aperture": 2.8, "shutter": "1/1600", "iso": 500, "film": null, "source": "file" } },
@@ -554,6 +566,7 @@
       "region": "dolomites",
       "coords": { "lat": 46.54, "lon": 11.62 },
       "text": "Von der Seiser Alm über das Villnößtal und den Pragser Wildsee bis zu den Drei Zinnen – Kalkzinnen, die im Abendlicht glühen, und Gewitter, die über die Grate ziehen.",
+      "shareY": 50,
       "cover": 0,
       "images": [
         { "id": "01", "file": "seiser-alm-2024-01.webp", "width": 2400, "height": 1600, "medium": true, "title": "Seiser Alm am Abend", "alt": "Grüne Almwiesen mit Holzhütten vor Langkofel und Plattkofel im warmen Abendlicht", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 31.3, "aperture": 8, "shutter": "1/640", "iso": 800, "film": null, "source": "file" } },
@@ -614,6 +627,7 @@
       "region": "southern-europe",
       "coords": { "lat": 27.96, "lon": -15.6 },
       "text": "Ein Kontinent im Kleinen: Dünen, Vulkanschluchten und Pinienwälder über den Wolken.",
+      "shareY": 25,
       "cover": 0,
       "images": [
         { "id": "01", "file": "gran-canaria-2024-01.webp", "width": 1800, "height": 2400, "title": "Dünen von Maspalomas", "alt": "Hohe Sanddüne mit Rippelmuster, darauf kleine Gestalten vor dem Meer", "exif": { "camera": "Apple iPhone 15 Pro Max", "lens": "iPhone 15 Pro Max back triple camera 15.66mm f/2.8", "focal": 15.7, "aperture": 2.8, "shutter": "1/1150", "iso": 50, "film": null, "source": "file" } },
@@ -636,6 +650,7 @@
       "region": "germany",
       "coords": { "lat": 47.46, "lon": 10.97 },
       "text": "Ein Tagesausflug an den verschneiten Eibsee, über ihm das Zugspitzmassiv im Schnee.",
+      "shareY": 50,
       "cover": 4,
       "images": [
         { "id": "01", "file": "eibsee-winter-2023-01.webp", "width": 1601, "height": 2400, "title": "Spaziergang im Neuschnee", "alt": "Zwei Personen gehen Hand in Hand auf einem verschneiten Waldweg im Gegenlicht", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 3.5, "shutter": "1/2500", "iso": 640, "film": null, "source": "file" } },
@@ -675,6 +690,7 @@
       "region": "germany",
       "coords": { "lat": 48.13, "lon": 9.47 },
       "text": "Ein herbstlicher Roadtrip vom Nordschwarzwald rund um das Bühlertal bis ins Allgäu zum Schloss Neuschwanstein.",
+      "shareY": 50,
       "cover": 0,
       "images": [
         { "id": "04", "file": "southern-germany-autumn-2023-04.webp", "width": 2400, "height": 1601, "medium": true, "title": "Neuschwanstein im Herbst", "alt": "Schloss Neuschwanstein über bunt gefärbtem Bergwald, dahinter Seen im Flachland", "exif": { "camera": "Sony α7R III", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 14, "aperture": 8, "shutter": "1/60", "iso": 320, "film": null, "source": "file" } },
@@ -744,6 +760,7 @@
       "region": "iceland",
       "coords": { "lat": 64.15, "lon": -21.94 },
       "text": "Die erste Island-Reise, einmal rund um die Insel: Wasserfälle, Basaltschluchten und Strände aus schwarzem Sand.",
+      "shareY": 50,
       "cover": 1,
       "images": [
         { "id": "01", "file": "iceland-2021-01.webp", "width": 1920, "height": 2400, "title": "Gullfoss", "alt": "Mächtiger Wasserfall stürzt in eine grüne Schlucht, Gischt steigt auf", "exif": { "camera": "Nikon D750", "lens": "TAMRON SP 15-30mm F2.8 Di VC USD A012N", "focal": 25, "aperture": 8, "shutter": "1/100", "iso": 640, "film": null, "source": "file" } },
@@ -776,6 +793,7 @@
       "region": "northern-europe",
       "coords": { "lat": 59.33, "lon": 18.07 },
       "text": "Eine Stadt auf vierzehn Inseln: Wasser an jeder Ecke, Gassen in Gamla stan und das kühle Licht des Nordens.",
+      "shareY": 15,
       "cover": 3,
       "images": [
         { "id": "01", "file": "stockholm-2021-01.webp", "width": 1600, "height": 2400, "title": "U-Bahn-Station", "alt": "Rolltreppen unter einer Decke mit leuchtenden Wellenlinien in einer U-Bahn-Station", "exif": { "camera": "Apple iPhone 12 Pro Max", "lens": "iPhone 12 Pro Max back triple camera 1.54mm f/2.4", "focal": 1.5, "aperture": 2.4, "shutter": "1/120", "iso": 250, "film": null, "source": "file" } },
@@ -798,6 +816,7 @@
       "region": "germany",
       "coords": { "lat": 47.5, "lon": 10.37 },
       "text": "Winter im Allgäu: Bad Hindelang, Nesselwang und St. Coloman unter Schnee – und ein Abstecher nach Oberbayern zum Sylvensteinspeicher und an den Kochelsee.",
+      "shareY": 50,
       "cover": 0,
       "images": [
         { "id": "01", "file": "allgaeu-winter-2021-01.webp", "width": 2400, "height": 1602, "medium": true, "title": "Bad Hindelang zur blauen Stunde", "alt": "Verschneites Tal mit beleuchteten Orten und Lichtspuren auf der Straße, dahinter Berge im Abendrot", "exif": { "camera": "Nikon D750", "lens": "TAMRON SP 15-30mm F2.8 Di VC USD A012N", "focal": 15, "aperture": 8, "shutter": "13", "iso": 125, "film": null, "source": "file" } },
@@ -822,6 +841,7 @@
       "region": "southern-europe",
       "coords": { "lat": 37.12, "lon": -8.3 },
       "text": "Goldene Felsküsten, Grotten und Buchten mit türkisem Wasser am südwestlichsten Zipfel Europas.",
+      "shareY": 50,
       "cover": 2,
       "images": [
         { "id": "01", "file": "algarve-2020-01.webp", "width": 1920, "height": 2400, "title": "Cabo de São Vicente", "alt": "Leuchtturm auf der Steilküste von Cabo de São Vicente im Sonnenuntergang", "exif": { "camera": "Nikon D3300", "lens": "TAMRON SP 15-30mm F2.8 Di VC USD A012N", "focal": 17, "aperture": 8, "shutter": "1/20", "iso": 100, "film": null, "source": "file" } },
@@ -843,6 +863,7 @@
       "region": "dolomites",
       "coords": { "lat": 46.58, "lon": 11.68 },
       "text": "Die erste Reise in die Dolomiten, von der Seceda bis zu den Drei Zinnen – und auf dem Heimweg Hallstatt und das Berchtesgadener Land.",
+      "shareY": 50,
       "cover": 2,
       "images": [
         { "id": "01", "file": "dolomites-2020-01.webp", "width": 1600, "height": 2400, "title": "Seceda", "alt": "Gelbe Bergblumen vor den Felszacken der Seceda unter Quellwolken", "exif": { "camera": "Nikon D3300", "lens": "TAMRON SP AF 17-50mm F2.8 XR Di II VC LD Aspherical IF B005N", "focal": 17, "aperture": 8, "shutter": "1/1250", "iso": 100, "film": null, "source": "file" } },
@@ -869,6 +890,7 @@
       "region": "germany",
       "coords": { "lat": 47.57, "lon": 10.7 },
       "text": "Ein Wochenende zwischen Oberstdorf, Neuschwanstein, St. Coloman, Geroldsee und Eibsee.",
+      "shareY": 50,
       "cover": 9,
       "images": [
         { "id": "01", "file": "allgaeu-zugspitze-2020-01.webp", "width": 1664, "height": 2081, "title": "Hütte am See", "alt": "Holzhütte am Ufer eines dunklen Sees vor dichtem Wald und Felswand", "exif": { "camera": "Nikon D3300", "lens": "TAMRON SP AF 17-50mm F2.8 XR Di II VC LD Aspherical IF B005N", "focal": 38, "aperture": 9, "shutter": "1/200", "iso": 100, "film": null, "source": "file" } },
@@ -895,6 +917,7 @@
       "region": "germany",
       "coords": { "lat": 50.96, "lon": 14.07 },
       "text": "Sandsteinfelsen in der Sächsischen Schweiz, ein Abstecher nach Dresden und die Wälder des Harzes.",
+      "shareY": 50,
       "cover": 4,
       "images": [
         { "id": "01", "file": "saxony-harz-2020-01.webp", "width": 1600, "height": 2400, "title": "Basteibrücke im Abendlicht", "alt": "Basteibrücke zwischen Sandsteintürmen und Bäumen unter rosa Wolken", "exif": { "camera": "Nikon D3300", "lens": "TAMRON SP AF 17-50mm F2.8 XR Di II VC LD Aspherical IF B005N", "focal": 17, "aperture": 2.8, "shutter": "1/60", "iso": 900, "film": null, "source": "file" } },
@@ -921,6 +944,7 @@
       "region": "austria",
       "coords": { "lat": 47.56, "lon": 13.65 },
       "text": "Gollinger Wasserfall, Hallstatt und die Seen rund um Gosau.",
+      "shareY": 50,
       "cover": 3,
       "images": [
         { "id": "01", "file": "salzkammergut-2020-01.webp", "width": 1920, "height": 2400, "title": "Gollinger Wasserfall", "alt": "Wasserfall stürzt über dunkle Felsen, davor bemooste Steine und ein Baumstamm", "exif": { "camera": "Nikon D3300", "lens": "TAMRON SP AF 17-50mm F2.8 XR Di II VC LD Aspherical IF B005N", "focal": 17, "aperture": 10, "shutter": "1", "iso": 100, "film": null, "source": "file" } },
@@ -940,6 +964,7 @@
       "region": "northern-europe",
       "coords": { "lat": 56.82, "lon": -5.11 },
       "text": "Meine erste Fotoreise, mit der Nikon D3300 von Stirling durch die Highlands bis auf die Isle of Skye.",
+      "shareY": 50,
       "cover": 5,
       "images": [
         { "id": "01", "file": "scotland-2019-01.webp", "width": 1920, "height": 2400, "title": "Wallace Monument", "alt": "Turm des Wallace Monument auf einem bewaldeten Hügel über Stirling, vorne eine Steinbrüstung", "exif": { "camera": "Nikon D3300", "lens": "TAMRON SP AF 17-50mm F2.8 XR Di II VC LD Aspherical IF B005N", "focal": 50, "aperture": 11, "shutter": "1/500", "iso": 400, "film": null, "source": "file" } },

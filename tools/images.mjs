@@ -18,12 +18,17 @@
 //   node tools/images.mjs covers
 //        Zwischengröße -1800.webp für alle Titelbilder und Hero-Favoriten erzeugen (Feld "medium" in albums.json).
 //        Nach jeder Änderung an "cover" oder "heroFavorites" ausführen; vorhandene Fassungen bleiben unberührt.
+//   node tools/images.mjs share [--force]
+//        Vorschau beim Teilen: pro Album images/share/<id>.jpg (1200 × 630 aus dem Titelbild) und die kleine Seite
+//        trip-<id>.html mit Name, Text und Bild für WhatsApp & Co. Feld "shareY" in albums.json = Höhe des
+//        Ausschnitts in % (0 oben, 50 Mitte, 100 unten). Nach neuen Alben oder geändertem Namen, Text, Titelbild,
+//        Jahr oder shareY ausführen; Unverändertes bleibt unberührt (--force: alles neu).
 //   node tools/images.mjs check                            albums.json gegen die Bilddateien prüfen
 //
 // inspect, convert, backfill und check geben JSON aus, damit Claude (Skill „bilder-einpflegen“) sie
 // weiterverwenden kann.
 
-import { existsSync, mkdirSync, readdirSync, renameSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, extname, join, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -41,6 +46,7 @@ const IMAGES = join(ROOT, 'images');
 const INBOX = join(IMAGES, '_eingang');
 const DONE = join(INBOX, 'erledigt');
 const ALBUMS = join(ROOT, 'data', 'albums.json');
+const SHARE = join(IMAGES, 'share');
 const PREVIEWS = join(tmpdir(), 'portfolio-vorschau');
 
 // Exportgrößen – müssen zu js/data.js passen (SMALL_WIDTH)
@@ -51,6 +57,9 @@ const MEDIUM_MIN_SOURCE = 2100;  // schmalere Bilder: Zwischengröße lohnt nich
 const QUALITY_LARGE = 82;
 const QUALITY_MEDIUM = 78;
 const QUALITY_SMALL = 75;
+
+const SITE = 'https://nicolasnovotny.de/';   // Vorschau-Dienste brauchen vollständige Adressen
+const SHARE_SIZE = { width: 1200, height: 630 };
 
 const INPUT_TYPES = new Set(['.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp', '.avif', '.heic', '.heif']);
 const TECH_TAGS = ['analog'];   // Technik-Tags: nur Chip in der Lightbox, keine Collection
@@ -632,6 +641,102 @@ async function covers() {
   print({ created });
 }
 
+// ---------- share ----------
+
+/** Alben mit eigener Seite (wie hasOwnPage in js/data.js) */
+function albumEntries(data) {
+  const albums = new Set((data.collections ?? []).filter((c) => c.layout === 'albums').map((c) => c.id));
+  return data.entries.filter((entry) => albums.has(entry.collection) && entry.kind !== 'frame' && entry.images?.length);
+}
+
+const escapeHtml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const shareCover = (entry) => entry.images[entry.cover ?? 0];
+const sharePage = (entry) => `trip-${entry.id}.html`;   // gleicher Name in js/data.js (shareUrl)
+
+/** Kleine Seite für Vorschau-Dienste; Besucher werden sofort zum Album weitergeleitet */
+function shareHtml(entry) {
+  const cover = shareCover(entry);
+  const title = escapeHtml([entry.name, entry.year].filter(Boolean).join(' · '));
+  const text = escapeHtml(entry.text ?? 'Fotografie von Nicolas Novotny.');
+  const target = `entry.html?id=${encodeURIComponent(entry.id)}`;
+  return `<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Erzeugt von tools/images.mjs share, nicht von Hand ändern. Bild: ${cover.file}, Ausschnitt ${entry.shareY ?? 50} % -->
+  <title>${title} – Nicolas Novotny</title>
+  <meta name="description" content="${text}">
+  <meta name="theme-color" content="#0B0D0E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nicolas Novotny">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${text}">
+  <meta property="og:url" content="${SITE}${sharePage(entry)}">
+  <meta property="og:image" content="${SITE}images/share/${entry.id}.jpg">
+  <meta property="og:image:width" content="${SHARE_SIZE.width}">
+  <meta property="og:image:height" content="${SHARE_SIZE.height}">
+  <meta property="og:image:alt" content="${escapeHtml(cover.alt ?? '')}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    // Neu laden oder „Zurück“: js/entry.js soll die alte Scrollposition wiederherstellen
+    try {
+      if (/reload|back_forward/.test(performance.getEntriesByType('navigation')[0]?.type)) sessionStorage.setItem('entry-scroll-back', '${entry.id}');
+    } catch {}
+    location.replace('${target}' + location.hash);
+  </script>
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <style>body { background: #0B0D0E; color: #ECE8E1; font-family: system-ui, sans-serif; padding: 2rem; } a { color: #A9C4C4; }</style>
+</head>
+<body>
+  <noscript><p>${title} – <a href="${target}">Album öffnen</a></p></noscript>
+</body>
+</html>
+`;
+}
+
+/** Fehlt etwas oder passt die Seite nicht mehr zu albums.json? */
+function shareOutdated(entry) {
+  const page = join(ROOT, sharePage(entry));
+  if (entry.shareY == null || !existsSync(join(SHARE, `${entry.id}.jpg`)) || !existsSync(page)) return true;
+  return readFileSync(page, 'utf8').replace(/\r\n/g, '\n') !== shareHtml(entry);   // Windows: Git kann CRLF schreiben
+}
+
+async function share(args) {
+  const { force } = parseArgs(args, ['force']);
+  const data = readAlbums();
+  const created = [];
+  const skipped = [];
+  let changed = false;
+  mkdirSync(SHARE, { recursive: true });
+  for (let entry of albumEntries(data)) {
+    const cover = shareCover(entry);
+    if (cover.demo != null) { skipped.push(`${entry.id}: Titelbild ist ein Demo-Bild`); continue; }
+    if (!force && !shareOutdated(entry)) continue;
+    if (entry.shareY == null) {
+      const index = data.entries.indexOf(entry);
+      entry = data.entries[index] = insertAfter(entry, 'text', { shareY: 50 });
+      changed = true;
+    }
+    const { width, height } = SHARE_SIZE;
+    const scaled = await sharp(join(IMAGES, entry.id, cover.file)).resize({ width, height, fit: 'outside' }).toBuffer({ resolveWithObject: true });
+    const out = await sharp(scaled.data)
+      .extract({
+        left: Math.round((scaled.info.width - width) / 2),
+        top: Math.round(((scaled.info.height - height) * entry.shareY) / 100),
+        width,
+        height,
+      })
+      .jpeg({ quality: 80, mozjpeg: true })
+      .toFile(join(SHARE, `${entry.id}.jpg`));
+    writeFileSync(join(ROOT, sharePage(entry)), shareHtml(entry));
+    created.push({ page: sharePage(entry), kb: Math.round(out.size / 1024) });
+  }
+  if (changed) writeAlbumsFile(ALBUMS, data);
+  print({ created, skipped });
+}
+
 // ---------- check ----------
 
 async function check() {
@@ -744,6 +849,26 @@ async function check() {
     if (!image.medium) warnings.push(`Titelbild ${entry.id}/${image.id}: Zwischengröße fehlt, am Handy unscharf (node tools/images.mjs covers).`);
   }
 
+  // Vorschau beim Teilen: vollständig, aktuell, keine Reste, keine Metadaten
+  const sharePages = new Set();
+  for (const entry of albumEntries(data)) {
+    sharePages.add(sharePage(entry));
+    if (entry.shareY != null && !(entry.shareY >= 0 && entry.shareY <= 100)) errors.push(`Eintrag „${entry.id}“: shareY muss zwischen 0 und 100 liegen.`);
+    if (shareCover(entry)?.demo == null && shareOutdated(entry)) {
+      // Mit shareY zeigt die Adresszeile trip-<id>.html – fehlt die Seite, endet Neuladen auf der Fehlerseite
+      const missing = entry.shareY != null && !existsSync(join(ROOT, sharePage(entry)));
+      (missing ? errors : warnings).push(`Eintrag „${entry.id}“: Vorschau beim Teilen ${missing ? 'fehlt' : 'fehlt oder ist veraltet'} (node tools/images.mjs share).`);
+    }
+    const file = join(SHARE, `${entry.id}.jpg`);
+    if (existsSync(file)) {
+      const { exif, xmp, iptc } = await sharp(file).metadata();
+      if (exif || xmp || iptc) errors.push(`images/share/${entry.id}.jpg enthält Metadaten – neu erzeugen (share --force).`);
+    }
+  }
+  for (const name of readdirSync(ROOT)) {
+    if (/^trip-.+\.html$/.test(name) && !sharePages.has(name)) warnings.push(`${name}: gehört zu keinem Album mehr.`);
+  }
+
   const totals = {
     collections: data.collections?.length ?? 0,
     entries: data.entries.length,
@@ -758,6 +883,6 @@ async function check() {
 // ---------- Start ----------
 
 const [command, ...args] = process.argv.slice(2);
-const commands = { import: importImages, inspect, convert, backfill, covers, check };
-if (!commands[command]) fail('Befehl: import | inspect | convert --entry <id> <dateien…> | backfill --entry <id> | covers | check');
+const commands = { import: importImages, inspect, convert, backfill, covers, share, check };
+if (!commands[command]) fail('Befehl: import | inspect | convert --entry <id> <dateien…> | backfill --entry <id> | covers | share | check');
 await commands[command](args);

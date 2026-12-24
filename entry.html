@@ -7,7 +7,8 @@
   <meta name="description" content="Fotografie von Nicolas Novotny.">
   <meta name="theme-color" content="#0B0D0E">
   <!-- Vorschau beim Teilen (WhatsApp, iMessage, Slack …). Adressen müssen hier vollständig sein. Dienste führen kein JavaScript aus,
-       deshalb für alle Einträge gleich; keine og:url, weil die Seite an ?id= hängt. -->
+       deshalb hier allgemein. Die Vorschau eines Albums steht in trip-<id>.html (tools/images.mjs share);
+       js/entry.js zeigt diese Adresse in der Adresszeile, damit geteilte Links dorthin führen. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nicolas Novotny">
   <meta property="og:locale" content="de_DE">
@@ -97,11 +98,12 @@
         (() => {
           const cover = document.querySelector('[data-entry-cover]');
           const title = document.querySelector('[data-entry-title]');
+          const id = new URLSearchParams(location.search).get('id');   // jetzt merken: js/entry.js ändert die Adresse später
           const read = () => {
             try {
               const data = JSON.parse(sessionStorage.getItem('entry-cover') || 'null');
               sessionStorage.removeItem('entry-cover');   // nur für diesen einen Übergang
-              return data && data.id === new URLSearchParams(location.search).get('id') ? data : null;
+              return data && data.id === id ? data : null;
             } catch { return null; }   // ohne sessionStorage einfach normal laden
           };
           let data = read();

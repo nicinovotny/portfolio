@@ -269,6 +269,16 @@ export function entryUrl(entry, image = getCover(entry)) {
   return `${collectionUrl(entry.collection)}&bild=${encodeURIComponent(imageRef(entry, image))}`;
 }
 
+/**
+ * Adresse zum Teilen: trip-<id>.html mit eigener Vorschau (Bild, Name), leitet zu entry.html weiter.
+ * Gibt es nur mit "shareY" in albums.json – Seiten und Bilder erzeugt tools/images.mjs share.
+ */
+export function shareUrl(entry) {
+  return hasOwnPage(entry) && entry.shareY != null ? `trip-${encodeURIComponent(entry.id)}.html` : null;
+}
+
+export const shareImageUrl = (entry) => `images/share/${encodeURIComponent(entry.id)}.jpg`;
+
 /** Seite einer Collection */
 export function collectionUrl(collectionId) {
   return `collection.html?id=${encodeURIComponent(collectionId)}`;

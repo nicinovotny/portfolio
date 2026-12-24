@@ -62,6 +62,7 @@ Weitere Befehle:
 
 ```bash
 node --no-warnings tools/images.mjs covers                          # nach Änderungen an Titelbildern oder Hero-Favoriten: Zwischengröße -1800 fürs Handy erzeugen
+node --no-warnings tools/images.mjs share                           # nach neuen Alben oder geändertem Namen, Text, Jahr, Titelbild: Vorschaubild und trip-<id>.html fürs Teilen erzeugen
 node --no-warnings tools/images.mjs check                           # albums.json gegen die Dateien prüfen (auch: keine Metadaten in den Web-Fassungen)
 node --no-warnings tools/images.mjs backfill --entry lofoten-2024   # Aufnahmedaten aus den Originalen in _eingang/erledigt/ nachtragen
 ```

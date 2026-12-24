@@ -7,7 +7,7 @@
 
 import {
   canonicalId, collectionUrl, coverAttrs, entryUrl, getCollection, getCollectionEntries, getCollections, getCover, getEntry, getRegions,
-  hasOwnPage, imageUrl, regionPath,
+  hasOwnPage, imageUrl, regionPath, shareImageUrl, shareUrl,
 } from './data.js';
 import { KIND_LABELS, formatCoords, formatWhen, nameWithYear, pad2 } from './format.js';
 import { createGalleryItem, justifyGallery, loadGalleryImage } from './gallery.js';
@@ -78,6 +78,10 @@ async function init() {
     getCollections({ all: true }),
   ]);
 
+  // Adresse zum Teilen zeigen (trip-<id>.html): Dort steht die Vorschau mit Titelbild und Name für WhatsApp & Co.
+  const address = shareUrl(entry);
+  if (address) history.replaceState(history.state, '', address + location.hash);
+
   root.dataset.kind = entry.kind;
   renderHead(entry, collection, regions);
   renderCrumbs(entry, collection, siblings);
@@ -88,6 +92,8 @@ async function init() {
   watchStageCover();
   setupStageScroll();
 
+  if (address) keepScroll(entry.id);
+
   const lightbox = createLightbox({
     images: entry.images.map((image) => ({ entry, image })),
     thumbs: (i) => items[i],
@@ -95,6 +101,22 @@ async function init() {
     currentEntryId: entry.id,
   });
   items.forEach(({ button }, i) => button.addEventListener('click', () => lightbox.open(i)));
+}
+
+/**
+ * Neu laden läuft über trip-<id>.html und die Weiterleitung – dabei vergisst der Browser die Scrollposition.
+ * Deshalb hier merken und nur dann wiederherstellen, wenn trip-<id>.html ein Neuladen oder „Zurück“ meldet.
+ */
+function keepScroll(id) {
+  try {
+    const back = sessionStorage.getItem('entry-scroll-back');
+    sessionStorage.removeItem('entry-scroll-back');
+    const saved = JSON.parse(sessionStorage.getItem('entry-scroll') || 'null');
+    if (back === id && saved?.id === id) scrollTo({ top: saved.y, behavior: 'instant' });
+    addEventListener('pagehide', () => {
+      try { sessionStorage.setItem('entry-scroll', JSON.stringify({ id, y: Math.round(scrollY) })); } catch { /* egal */ }
+    });
+  } catch { /* ohne sessionStorage beginnt die Seite oben */ }
 }
 
 // ---------- Kopf ----------
@@ -112,6 +134,14 @@ function renderHead(entry, collection, regions) {
   const when = formatWhen(entry);
   document.title = `${nameWithYear(entry)} – Nicolas Novotny`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', entry.text ?? '');
+  // Manche Dienste (z. B. iMessage) lesen die Vorschau aus der fertig geladenen Seite
+  if (shareUrl(entry)) {
+    const setMeta = (property, content) => document.querySelector(`meta[property="${property}"]`)?.setAttribute('content', content);
+    setMeta('og:title', nameWithYear(entry));
+    setMeta('og:description', entry.text ?? '');
+    setMeta('og:image', new URL(shareImageUrl(entry), location.href).href);
+    setMeta('og:image:alt', getCover(entry)?.alt ?? '');
+  }
 
   setLabel(el.label, [KIND_LABELS[entry.kind], when, entry.coords && formatCoords(entry.coords)]);
   el.title.textContent = entry.name;
