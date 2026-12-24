@@ -16,12 +16,17 @@ import { canonicalId, regionPath } from './data.js';
 // Mindestgröße eines Ausschnitts in Grad Länge, nach Tiefe des Gebiets (Kontinent, Region, Land …)
 // – damit immer Umgebung zur Orientierung sichtbar ist
 const MIN_SPAN_AREA = [55, 25, 8];
+// Handy: engerer Ausschnitt für Großregionen, sonst liegen die Cluster in Mitteleuropa übereinander
+const MIN_SPAN_AREA_COMPACT = [55, 13, 8];
 const MIN_SPAN_ALBUM = 36;
 // Rand um die Orte eines Ausschnitts (Anteil der Ausschnittgröße); Startansicht knapper
 const PADDING = 0.35;
 const PADDING_WORLD = 0.08;
 // Alben an (fast) gleicher Stelle, z. B. zwei Reisen nach Seoul: Abstand der aufgefächerten Marker in px
 const STACK_RADIUS = 18;
+// Handy: schon Alben näher als STACK_NEAR px auffächern, mit STACK_GAP px zwischen den Markern (Fingerbreite)
+const STACK_NEAR = 30;
+const STACK_GAP = 44;
 // Geschätzte Platzbedarfe für die Überschneidungsprüfung (px), passend zu css/map.css
 const MARKER = {
   album: { radius: 14, textOffset: 18 },
@@ -57,11 +62,12 @@ export function createViews({ albums, regions, projection, world }) {
     return { cx, cy, width, height };
   }
 
-  /** Ausschnitt (Mitte + Mindestbreite/-höhe) für einen Ansichtszustand */
-  function frameFor(view) {
+  /** Ausschnitt (Mitte + Mindestbreite/-höhe) für einen Ansichtszustand (compact: Handy) */
+  function frameFor(view, compact = false) {
+    const minSpans = compact ? MIN_SPAN_AREA_COMPACT : MIN_SPAN_AREA;
     if (view.level === 'area') {
       const depth = pathOfArea(view.id).length - 1;
-      return frameAround(under(view.id), MIN_SPAN_AREA[Math.min(depth, MIN_SPAN_AREA.length - 1)]);
+      return frameAround(under(view.id), minSpans[Math.min(depth, minSpans.length - 1)]);
     }
     if (view.level === 'album') return frameAround([byId.get(view.id)], MIN_SPAN_ALBUM, points.get(view.id));
     if (view.level === 'world') return frameAround(albums, MIN_SPAN_AREA[0], null, PADDING_WORLD);
@@ -204,12 +210,59 @@ export function createViews({ albums, regions, projection, world }) {
     }
   }
 
-  /** Fläche der Beschriftung (Name + Koordinaten rechts neben dem Ring, siehe .map-marker__text) */
+  /**
+   * Handy: Alben, die auf dem Bildschirm zu dicht für einen Finger liegen (z. B. Allgäu, Bad Hindelang, Eibsee),
+   * im Kreis um ihre gemeinsame Mitte auffächern – gedreht so, dass die übrigen Marker frei bleiben.
+   */
+  function spreadNear(markers, screen) {
+    const open = new Set(markers.filter((m) => m.type === 'album'));
+    const at = new Map(markers.map((m) => [m, screen.project(m.point)]));
+    for (const marker of open) {
+      const stack = [marker];
+      open.delete(marker);
+      for (const a of stack) {   // wächst mit: auch Nachbarn von Nachbarn gehören dazu
+        for (const b of open) {
+          if (Math.hypot(at.get(a)[0] - at.get(b)[0], at.get(a)[1] - at.get(b)[1]) >= STACK_NEAR) continue;
+          stack.push(b);
+          open.delete(b);
+        }
+      }
+      if (stack.length < 2) continue;
+      const mean = (axis) => stack.reduce((sum, m) => sum + at.get(m)[axis], 0) / stack.length;
+      const [cx, cy] = [mean(0), mean(1)];
+      const radius = STACK_GAP / 2 / Math.sin(Math.PI / stack.length);
+      stack.sort((a, b) => at.get(a)[1] - at.get(b)[1]);   // nördlichstes zuerst (oben)
+      const others = markers.filter((m) => !stack.includes(m));
+      const step = (2 * Math.PI) / stack.length;
+      let best = null;
+      for (let turn = 0; turn < 8; turn++) {
+        const spots = stack.map((_, i) => {
+          const angle = -Math.PI / 2 + step * (i + turn / 8);
+          return [cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius];
+        });
+        // freier Abstand zum nächsten anderen Marker; mehr als eine Fingerbreite bringt nichts
+        const room = Math.min(STACK_GAP, ...others.flatMap((m) => spots.map(([x, y]) => (
+          Math.hypot(at.get(m)[0] - x, at.get(m)[1] - y) - (MARKER[m.type].radius - MARKER.album.radius)
+        ))));
+        if (!best || room > best.room + 1) best = { room, spots };
+      }
+      stack.forEach((m, i) => {
+        m.offset = best.spots[i].map((value, axis) => Math.round(value - at.get(m)[axis]));
+        at.set(m, best.spots[i]);
+      });
+    }
+  }
+
+  /** Fläche der Beschriftung (Name + Koordinaten neben dem Ring, siehe .map-marker__text) */
   function textBoxOf(item, screen) {
     const [x, y] = screen.project(item.point);
     const [dx, dy] = item.offset ?? [0, 0];
-    const left = x + dx + MARKER[item.type].textOffset;
-    return { x0: left, x1: left + textWidthOf(item, screen.compact), y0: y + dy - 14, y1: y + dy + (screen.compact ? 4 : 22) };
+    const { textOffset } = MARKER[item.type];
+    const width = textWidthOf(item, screen.compact);
+    // Handy: Am rechten Rand klappt der Text nach links (.is-left, gleiche Bedingung wie in js/map.js)
+    const flipped = screen.compact && x + dx + width + 48 > screen.width;
+    const left = flipped ? x + dx - textOffset - width : x + dx + textOffset;
+    return { x0: left, x1: left + width, y0: y + dy - 14, y1: y + dy + (screen.compact ? 4 : 22) };
   }
 
   /**
@@ -231,15 +284,17 @@ export function createViews({ albums, regions, projection, world }) {
   }
 
   /**
-   * Marker einer Ansicht. „screen“ ({ project(point) → [x, y] }) beschreibt den Ausschnitt,
+   * Marker einer Ansicht. „screen“ ({ project(point) → [x, y], width, compact }) beschreibt den Ausschnitt,
    * in dem sie erscheinen – damit wird geprüft, ob ein Cluster sich aufteilen darf.
    */
-  function markersFor(view, screen) {
-    if (view.level === 'album') return markersFor(parentOf(view), screen);
+  function markersFor(view, screen, spread = true) {
+    // Album-Ansicht zeigt viel Umgebung: dort würden aufgefächerte Marker auf ihre Nachbarn rutschen
+    if (view.level === 'album') return markersFor(parentOf(view), screen, false);
     const base = view.level === 'area' ? pathOfArea(view.id) : [];
     let markers = groupItems(albums, base);
     if (screen) markers = splitWhileRoom(markers, screen);
-    spreadStacks(markers);
+    if (screen?.compact && spread) spreadNear(markers, screen);
+    else spreadStacks(markers);
     if (screen) quietOverlaps(markers, screen);
     return markers;
   }

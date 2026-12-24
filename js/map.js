@@ -13,6 +13,7 @@ const gsap = window.gsap;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch = matchMedia('(hover: none)').matches;
 const compactQuery = matchMedia('(max-width: 47.99rem)');   // wie css/map.css
+const WEST_MARGIN = 36;   // Handy, Startansicht: so viel Platz (px) bleibt links neben dem westlichsten Ort
 const MAP_DATA = new URL('../data/map/', import.meta.url);
 
 // Ab welcher Detailstufe Ebenen eingeblendet werden (von → bis voll sichtbar).
@@ -142,7 +143,7 @@ function measure() {
 
 /** viewBox für einen Ansichtszustand, passend zum Seitenverhältnis der Karte */
 function cameraFor(target) {
-  const frame = views.frameFor(target);
+  const frame = views.frameFor(target, compactQuery.matches);
   const aspect = size.width / size.height;
 
   // Hochformat (Handy): Breite Ausschnitte würden nur als schmaler Streifen mit viel Leerraum oben und
@@ -158,6 +159,11 @@ function cameraFor(target) {
       const xs = [...views.points.values()].map(([x]) => x);
       const mean = xs.reduce((sum, x) => sum + x, 0) / xs.length;
       cx = Math.min(frame.cx + frame.width / 2 - w / 2, Math.max(frame.cx - frame.width / 2 + w / 2, mean));
+      // Westlichster Ort (Gran Canaria) knapp am oder außerhalb des Rands: Ausschnitt so weit nach Westen rücken
+      const west = Math.min(...xs);
+      const margin = (WEST_MARGIN * w) / size.width;
+      const edge = cx - w / 2;
+      if (compactQuery.matches && target.level === 'world' && west < edge + margin && west > edge - w * 0.15) cx = west - margin + w / 2;
     }
     return clampCamera({ x: cx - w / 2, y: frame.cy - h / 2, w, h });
   }
@@ -188,7 +194,7 @@ function zoomFactor() {
     compact: Handy-Layout, Marker ohne Koordinaten-Zeile (css/map.css) */
 function screenFor(cam) {
   const s = size.width / cam.w;
-  return { project: ([mx, my]) => [(mx - cam.x) * s, (my - cam.y) * s], compact: compactQuery.matches };
+  return { project: ([mx, my]) => [(mx - cam.x) * s, (my - cam.y) * s], width: size.width, compact: compactQuery.matches };
 }
 
 /** Bildschirmposition eines Markers (inkl. Auffächerung bei Alben an gleicher Stelle) */
@@ -511,11 +517,13 @@ function render() {
     marker.el.classList.toggle('is-quiet', Boolean(marker.data.quiet));   // Beschriftung überdeckt (js/map-views.js)
   }
 
+  // Handy: Ländername weglassen, wenn er schon am Marker steht (sonst doppelt, halb unter dem Ring)
+  const named = new Set(compactQuery.matches ? markers.filter((m) => m.data.type === 'cluster').map((m) => m.data.name) : []);
   for (const label of labels) {
     const [x, y] = toScreen(label.point);
     const { minZoom } = label.data;
     const opacity = minZoom === 0 ? 0.9 * (1 - smooth(1.6, 2.4, detailLevel)) : smooth(minZoom, minZoom * 1.3, detailLevel);
-    const visible = opacity > 0.01 && x > -100 && x < size.width + 100 && y > -20 && y < size.height + 20;
+    const visible = opacity > 0.01 && !named.has(label.data.name) && x > -100 && x < size.width + 100 && y > -20 && y < size.height + 20;
     label.el.style.opacity = visible ? opacity : 0;
     if (visible) label.el.style.transform = `translate(${x}px, ${y}px)`;
   }
