@@ -19,6 +19,7 @@ const MIN_SPAN_AREA = [55, 25, 8];
 // Handy: engerer Ausschnitt für Großregionen, sonst liegen die Cluster in Mitteleuropa übereinander
 const MIN_SPAN_AREA_COMPACT = [55, 13, 8];
 const MIN_SPAN_ALBUM = 36;
+const MIN_SPAN_ALBUM_COMPACT = 8.5;   // so weit, wie die Marker in den Alpen noch getrennt bleiben
 // Rand um die Orte eines Ausschnitts (Anteil der Ausschnittgröße); Startansicht knapper
 const PADDING = 0.35;
 const PADDING_WORLD = 0.08;
@@ -69,7 +70,7 @@ export function createViews({ albums, regions, projection, world }) {
       const depth = pathOfArea(view.id).length - 1;
       return frameAround(under(view.id), minSpans[Math.min(depth, minSpans.length - 1)]);
     }
-    if (view.level === 'album') return frameAround([byId.get(view.id)], MIN_SPAN_ALBUM, points.get(view.id));
+    if (view.level === 'album') return frameAround([byId.get(view.id)], compact ? MIN_SPAN_ALBUM_COMPACT : MIN_SPAN_ALBUM, points.get(view.id));
     if (view.level === 'world') return frameAround(albums, MIN_SPAN_AREA[0], null, PADDING_WORLD);
     return { cx: world.width / 2, cy: world.height / 2, width: world.width, height: world.height };
   }
@@ -265,20 +266,35 @@ export function createViews({ albums, regions, projection, world }) {
     return { x0: left, x1: left + width, y0: y + dy - 14, y1: y + dy + (screen.compact ? 4 : 22) };
   }
 
+  /** Kern eines Markers: beim Album der Punkt in der Mitte, beim Cluster (gefüllt) fast der ganze Kreis (loose: nur die Mitte) */
+  function coreBoxOf(item, screen, loose) {
+    const [x, y] = screen.project(item.point);
+    const [dx, dy] = item.offset ?? [0, 0];
+    const [rx, ry] = loose ? [4, 4] : item.type === 'cluster' ? [24, 18] : [6, 6];
+    return { x0: x + dx - rx, x1: x + dx + rx, y0: y + dy - ry, y1: y + dy + ry };
+  }
+
   /**
    * Einzelne Alben, die nicht aufgeteilt werden können (z. B. Glencoe und Edinburgh in Nordeuropa am Handy),
    * dürfen sich nicht gegenseitig überschreiben: Überdeckt eine Beschriftung eine andere, bleibt die des
    * neueren Albums stehen, die ältere erscheint erst beim Überfahren bzw. Fokus („quiet“, css/map.css).
+   * Am Handy gilt das auch für Cluster: Der Name des größeren bleibt stehen.
+   * Ebenso entfallen dort Namen, die quer über einem anderen Marker lägen.
    */
   function quietOverlaps(markers, screen) {
     const kept = [];
     const ordered = [
-      ...markers.filter((m) => m.type === 'cluster'),
+      ...markers.filter((m) => m.type === 'cluster').sort((a, b) => (screen.compact ? b.count - a.count : 0)),
       ...markers.filter((m) => m.type === 'album').sort((a, b) => a.number - b.number),
     ];
     for (const marker of ordered) {
       const box = textBoxOf(marker, screen);
-      marker.quiet = marker.type === 'album' && kept.some((other) => overlap(box, other));
+      marker.quiet = (screen.compact || marker.type === 'album') && (
+        kept.some((other) => overlap(box, other)) || (screen.compact && markers.some((other) => (
+          // Clusternamen sind wichtiger: Sie dürfen den Rand anderer Marker streifen
+          other !== marker && overlap(box, coreBoxOf(other, screen, marker.type === 'cluster'))
+        )))
+      );
       if (!marker.quiet) kept.push(box);
     }
   }
@@ -287,13 +303,12 @@ export function createViews({ albums, regions, projection, world }) {
    * Marker einer Ansicht. „screen“ ({ project(point) → [x, y], width, compact }) beschreibt den Ausschnitt,
    * in dem sie erscheinen – damit wird geprüft, ob ein Cluster sich aufteilen darf.
    */
-  function markersFor(view, screen, spread = true) {
-    // Album-Ansicht zeigt viel Umgebung: dort würden aufgefächerte Marker auf ihre Nachbarn rutschen
-    if (view.level === 'album') return markersFor(parentOf(view), screen, false);
+  function markersFor(view, screen) {
+    if (view.level === 'album') return markersFor(parentOf(view), screen);
     const base = view.level === 'area' ? pathOfArea(view.id) : [];
     let markers = groupItems(albums, base);
     if (screen) markers = splitWhileRoom(markers, screen);
-    if (screen?.compact && spread) spreadNear(markers, screen);
+    if (screen?.compact) spreadNear(markers, screen);
     else spreadStacks(markers);
     if (screen) quietOverlaps(markers, screen);
     return markers;

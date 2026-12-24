@@ -471,9 +471,10 @@ function positionCard() {
   const cardWidth = ui.card.offsetWidth;
   const cardHeight = ui.card.offsetHeight;
 
-  // Schmale Bildschirme: Vorschau unten, damit sie den Ort nicht verdeckt
+  // Schmale Bildschirme: Vorschau unten; nur wenn sie dort den Marker verdecken würde, nach oben
   if (size.width < 600) {
-    const top = y > size.height / 2 ? 140 : size.height - cardHeight - 56;
+    const bottom = size.height - cardHeight - 56;
+    const top = y > bottom - 48 ? 140 : bottom;
     ui.card.style.transform = `translate(${(size.width - cardWidth) / 2}px, ${top}px)`;
     activeMarker.el.classList.add('is-flipped');
     return;
