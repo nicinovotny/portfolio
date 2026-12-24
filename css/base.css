@@ -303,7 +303,9 @@ main {
 
 /* ---------- Seitenübergänge ---------- */
 /* Sanftes Überblenden beim Seitenwechsel (View Transitions, Chrome/Edge/Safari).
-   Andere Browser wechseln einfach ohne Übergang. Die Kopfzeile bleibt dabei stehen. */
+   Andere Browser wechseln einfach ohne Übergang. Die Kopfzeile bleibt dabei stehen.
+   Dieselbe Regel steht im <head> jeder Seite vor den Stylesheets – sonst bricht Chrome den Übergang ab,
+   wenn diese Datei noch nicht im Zwischenspeicher liegt. Änderungen immer an beiden Stellen. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
