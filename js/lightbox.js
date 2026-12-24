@@ -374,7 +374,7 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
   ui.close.addEventListener('click', close);
   ui.prev.addEventListener('click', () => go(-1));
   ui.next.addEventListener('click', () => go(1));
-  ui.backdrop.addEventListener('click', close);
+  ui.backdrop.addEventListener('click', () => { if (!isZoomed()) close(); });
   ui.toggle.addEventListener('click', () => setInfoOpen(!infoOpen));
 
   // Esc: eigene Schließen-Animation statt sofortigem Schließen
@@ -393,10 +393,18 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
     if (event.key === 'i' && !wideQuery.matches) setInfoOpen(!infoOpen);
   });
 
+  // Mit zwei Fingern aufgezogen: Ein Finger verschiebt dann den Ausschnitt (übernimmt der Browser, siehe .is-zoomed
+  // in css/lightbox.css). Blättern per Wisch und Schließen per Tipp daneben gibt es erst wieder ohne Zoom.
+  function isZoomed() { return (window.visualViewport?.scale ?? 1) > 1.1; }   // kaum merklicher Restzoom zählt nicht
+  const updateZoom = () => dialog.classList.toggle('is-zoomed', isZoomed());
+  window.visualViewport?.addEventListener('resize', updateZoom);
+  updateZoom();   // die Seite kann schon vor dem Öffnen aufgezogen sein
+  // zweiter Finger, egal wo: zoomen statt wischen
+  dialog.addEventListener('pointerdown', (event) => { if (!event.isPrimary) cancelDrag(); }, true);
+
   // Wischen blättert (das Bild folgt dem Finger), Tipp neben das Bild schließt
   ui.stage.addEventListener('pointerdown', (event) => {
-    if (!event.isPrimary) { cancelDrag(); return; }   // zweiter Finger: zoomen statt wischen
-    if (event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0 || isZoomed()) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, onImage: event.target === ui.img, axis: null, follow: false, lastX: event.clientX, lastT: event.timeStamp, speed: 0 };
   });
 

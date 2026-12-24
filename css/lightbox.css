@@ -41,6 +41,7 @@ html.has-lightbox {
   place-items: center;
   touch-action: pinch-zoom;   /* Wischen übernimmt das Skript, Zoomen bleibt beim Browser */
 }
+.lightbox.is-zoomed .lightbox__stage { touch-action: auto; }   /* aufgezogen: ein Finger verschiebt den Ausschnitt */
 
 .lightbox__img {
   max-width: none;
