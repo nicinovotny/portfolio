@@ -115,9 +115,11 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
   const collectionNames = new Map(collections.map((c) => [c.id, c.name]));
 
   let current = 0;
-  let busy = false;      // während eines Übergangs keine weiteren Wechsel …
-  let pending = 0;       // … aber der letzte Tastendruck wird gemerkt
+  let target = 0;        // dorthin wird geblättert – jeder Tipp zählt, auch während eines Wechsels
+  let phase = 'idle';    // 'open' | 'out' | 'in' | 'idle': was das Bild gerade macht
+  let session = 0;       // zählt beim Schließen hoch und beendet so einen laufenden Wechsel
   let closing = false;
+  let drag = null;       // laufende Wischbewegung
   let loadId = 0;        // verhindert, dass ein langsam geladenes Bild ein neueres überschreibt
   let infoOpen = false;  // schmale Bildschirme: Aufnahmedaten eingeblendet?
 
@@ -267,18 +269,19 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
     document.documentElement.classList.add('has-lightbox');
     dialog.showModal();
     ui.close.focus({ preventScroll: true });   // nicht jeder Browser setzt den Fokus in den Dialog
+    target = index;
     show(index);
     if (!animated) return;
 
     const thumb = thumbs(index).img;
     const from = thumb.getBoundingClientRect();
     const to = ui.img.getBoundingClientRect();
-    busy = true;
+    phase = 'open';
     thumb.style.visibility = 'hidden';
     const done = () => {
-      busy = false;
+      phase = 'idle';
       thumb.style.visibility = '';
-      if (pending) { const queued = pending; pending = 0; go(queued); }
+      if (target !== current) turn();   // schon während des Öffnens weitergetippt
     };
     gsap.timeline({ onComplete: done })
       .fromTo(ui.backdrop, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: 'power1.out' }, 0)
@@ -291,6 +294,8 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
   async function close() {
     if (!dialog.open || closing) return;
     closing = true;
+    session++;
+    drag = null;
     const thumb = thumbs(current).img;
 
     // Galerie-Bild in den sichtbaren Bereich holen (unsichtbar hinter der Lightbox),
@@ -314,36 +319,54 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
 
   function cleanup() {
     loadId++;
+    session++;
+    drag = null;
     gsap?.killTweensOf([ui.img, ui.backdrop, ui.chrome]);
     gsap?.set([ui.img, ui.backdrop, ui.chrome], { clearProps: 'transform,opacity,visibility' });
     const { button, img } = thumbs(current);
     img.style.visibility = '';
     document.documentElement.classList.remove('has-lightbox');
-    busy = false;
-    pending = 0;
+    phase = 'idle';
     closing = false;
     button.focus({ preventScroll: true });   // Fokus zurück auf das zuletzt gezeigte Bild
   }
 
   // ---------- Blättern ----------
 
-  async function go(delta) {
-    if (closing || images.length < 2) return;
-    if (busy) { pending = delta; return; }   // Druck während eines Wechsels: danach ausführen
-    busy = true;
-    const next = (current + delta + images.length) % images.length;
-    const shift = 32 * Math.sign(delta);
+  /** Bewegt das Bild; endet auch dann, wenn die Bewegung unterbrochen wird (kill) */
+  function move(vars) {
+    if (!animated) return Promise.resolve();
+    return new Promise((resolve) => gsap.to(ui.img, { ...vars, overwrite: true, onComplete: resolve, onInterrupt: resolve }));
+  }
 
-    if (animated) await gsap.to(ui.img, { autoAlpha: 0, x: -shift, duration: 0.2, ease: 'power2.in' });
-    show(next);
-    await ready(ui.img);
-    if (animated) await gsap.fromTo(ui.img, { autoAlpha: 0, x: shift }, { autoAlpha: 1, x: 0, duration: 0.45, ease: 'power2.out' });
-    busy = false;
-    if (pending && dialog.open) {
-      const queued = pending;
-      pending = 0;
-      go(queued);
-    }
+  /** Blättert um delta Bilder. Der Zähler springt sofort mit, das Bild folgt. */
+  function go(delta, swiped = false) {
+    if (closing || images.length < 2) return;
+    target = (target + delta + images.length) % images.length;
+    ui.number.textContent = pad2(target + 1);
+    if (phase === 'idle') turn(Math.sign(delta), swiped);
+    else if (phase === 'in') { gsap?.killTweensOf(ui.img); turn(Math.sign(delta), swiped); }
+    // 'open' und 'out': der laufende Übergang zeigt am Ende das neue Ziel
+  }
+
+  /** Ein Wechsel: altes Bild hinaus, Ziel laden, hinein. Wer währenddessen weitertippt, verschiebt nur das Ziel. */
+  async function turn(direction = 1, swiped = false) {
+    const id = ++session;
+    const shift = (swiped ? 80 : 32) * direction;
+    phase = 'out';
+    // nach dem Wischen weiter in Fingerrichtung, sonst kurzer Versatz aus der Mitte
+    const x = swiped ? Number(gsap?.getProperty(ui.img, 'x') ?? 0) - shift : -shift;
+    await move({ opacity: 0, x, duration: swiped ? 0.16 : 0.2, ease: swiped ? 'power1.out' : 'power2.in' });
+    do {
+      if (id !== session) return;
+      show(target);
+      await ready(ui.img);
+    } while (target !== current);   // beim Laden weitergetippt: gleich das neue Ziel laden
+    if (id !== session) return;
+    phase = 'in';
+    if (animated) gsap.set(ui.img, { x: shift, opacity: 0 });
+    await move({ opacity: 1, x: 0, duration: 0.45, ease: 'power2.out' });
+    if (id === session) phase = 'idle';
   }
 
   // ---------- Bedienung ----------
@@ -364,27 +387,74 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
   // Pfeiltasten blättern, „i“ blendet die Aufnahmedaten ein/aus (schmale Bildschirme)
   document.addEventListener('keydown', (event) => {
     if (!dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.repeat && phase !== 'idle') { if (event.key.startsWith('Arrow')) event.preventDefault(); return; }   // Taste gehalten: Bild für Bild
     if (event.key === 'ArrowRight') { event.preventDefault(); go(1); }
     if (event.key === 'ArrowLeft') { event.preventDefault(); go(-1); }
     if (event.key === 'i' && !wideQuery.matches) setInfoOpen(!infoOpen);
   });
 
-  // Wischen blättert, Tipp neben das Bild schließt
-  let start = null;
+  // Wischen blättert (das Bild folgt dem Finger), Tipp neben das Bild schließt
   ui.stage.addEventListener('pointerdown', (event) => {
-    if (!event.isPrimary) return;
-    start = { x: event.clientX, y: event.clientY, onImage: event.target === ui.img };
+    if (!event.isPrimary) { cancelDrag(); return; }   // zweiter Finger: zoomen statt wischen
+    if (event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, onImage: event.target === ui.img, axis: null, follow: false, lastX: event.clientX, lastT: event.timeStamp, speed: 0 };
   });
+
+  ui.stage.addEventListener('pointermove', (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.axis) {
+      if (Math.hypot(dx, dy) < 8) return;
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (drag.axis === 'x') {
+        ui.stage.setPointerCapture(event.pointerId);   // auch weiter verfolgen, wenn der Finger die Bühne verlässt
+        if (animated && images.length > 1 && (phase === 'idle' || phase === 'in')) {
+          // ein noch hereinkommendes Bild anhalten und übernehmen, ohne Sprung
+          session++;
+          phase = 'idle';
+          gsap.killTweensOf(ui.img);
+          drag.follow = true;
+          drag.offset = Number(gsap.getProperty(ui.img, 'x')) - dx;
+        }
+      }
+    }
+    if (drag.axis !== 'x') return;
+    const dt = event.timeStamp - drag.lastT;
+    if (dt > 0) {
+      drag.speed = 0.6 * ((event.clientX - drag.lastX) / dt) + 0.4 * drag.speed;   // px/ms, geglättet
+      drag.lastX = event.clientX;
+      drag.lastT = event.timeStamp;
+    }
+    if (drag.follow && phase === 'idle') {
+      const x = dx + drag.offset;
+      gsap.set(ui.img, { x, opacity: 1 - 0.5 * Math.min(1, Math.abs(x) / innerWidth) });
+    }
+  });
+
   ui.stage.addEventListener('pointerup', (event) => {
-    if (!start) return;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    const { onImage } = start;
-    start = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
-    else if (Math.hypot(dx, dy) < 8 && !onImage) close();
+    if (!drag || event.pointerId !== drag.id) return;
+    const { x, y, onImage, axis, lastT, speed } = drag;
+    const dx = event.clientX - x;
+    const dy = event.clientY - y;
+    // Schnipsen reicht auch auf kurzem Weg; zurückgeschnipst = doch nicht blättern
+    const flick = event.timeStamp - lastT < 80 && Math.abs(speed) > 0.4 ? Math.sign(speed) : 0;
+    if (axis === 'x' && (flick ? flick === Math.sign(dx) && Math.abs(dx) > 16 : Math.abs(dx) > 50)) {
+      const { follow } = drag;
+      drag = null;
+      go(dx < 0 ? 1 : -1, follow);
+      return;
+    }
+    cancelDrag();
+    if (!axis && Math.hypot(dx, dy) < 8 && !onImage) close();
   });
-  ui.stage.addEventListener('pointercancel', () => { start = null; });
+  ui.stage.addEventListener('pointercancel', cancelDrag);
+
+  /** Nicht geblättert: Bild gleitet in die Mitte zurück */
+  function cancelDrag() {
+    if (drag?.follow && phase === 'idle' && !closing) move({ x: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
+    drag = null;
+  }
 
   // Fenstergröße geändert: Platz für die Aufnahmedaten neu berechnen, Bild neu einpassen
   new ResizeObserver(() => { if (dialog.open) fit(current); }).observe(ui.stage);

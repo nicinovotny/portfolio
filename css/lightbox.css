@@ -140,6 +140,7 @@ html.has-lightbox {
   border: 0;
   color: var(--color-text-2);
   cursor: pointer;
+  touch-action: manipulation;   /* schnelles Tippen blättert, statt per Doppeltipp zu zoomen */
   transition: color var(--duration-fast) ease;
 }
 .lightbox__nav svg { width: 28px; height: 28px; }
