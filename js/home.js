@@ -315,8 +315,11 @@ function bindControls() {
       // z. B. bei reduzierter Bewegung: Diashow erst auf Wunsch starten
       autoplay = true;
       pausedBy.delete('user');
+      pausedBy.delete('focus');
       startProgress();
     } else {
+      // „Abspielen“ gilt auch, solange der Fokus noch auf dem Knopf liegt
+      if (pausedBy.has('user')) pausedBy.delete('focus');
       setPaused('user', !pausedBy.has('user'));
     }
     setPauseButton();
@@ -347,8 +350,8 @@ function bindControls() {
   });
   hero.addEventListener('pointercancel', () => { start = null; });
 
-  // Pausieren, solange per Tastatur im Hero navigiert wird
-  hero.addEventListener('focusin', () => setPaused('focus', true));
+  // Pausieren, solange per Tastatur im Hero navigiert wird (ein Klick oder Tipp setzt auch den Fokus, zählt aber nicht)
+  hero.addEventListener('focusin', (event) => { if (event.target.matches(':focus-visible')) setPaused('focus', true); });
   hero.addEventListener('focusout', (event) => {
     if (!hero.contains(event.relatedTarget)) setPaused('focus', false);
   });

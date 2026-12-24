@@ -85,6 +85,13 @@ Festlegungen hier haben Vorrang vor dem Projektbriefing.
 - Navigation ab Tablet: Links mit größerer Tippfläche (44 px), Layout unverändert.
 - **Offen (Vorschlag, nicht umgesetzt):** Mitteleuropa am Handy – vier Cluster (Deutschland, Schweiz, Österreich, Dolomiten) liegen übereinander. Lösung bräuchte eine Änderung an der Kartengliederung (z. B. Cluster zusammenfassen, solange sie sich überdecken, oder engerer Ausschnitt). Ebenso eine mittlere Bildgröße (ca. 1800 px) für große Bildschirme – braucht neue Bilddateien über `tools/images.mjs`.
 
+## Sicherheits- und Leistungstest (24.12.2026)
+- Datenschutzerklärung nennt jetzt den kurzen `sessionStorage`-Eintrag beim Öffnen eines Albums (vorher „speichert nichts in deinem Browser“).
+- Keine Vorab-Verbindung (`preconnect`) zu picsum mehr: Der Dienst wird nur noch kontaktiert, wenn wirklich ein Demo-Bild lädt.
+- Diashow: Fokus pausiert nur noch bei Tastaturbedienung, „Abspielen“ startet immer. Karte: Verschieben endet auch beim Loslassen außerhalb der Karte.
+- Fortschrittslinie am Handy über den ganzen freien Platz (Abschnitte 40 statt 13 px breit), dafür dort ohne „Auswahl 14:00“.
+- **Offen:** Titelbilder am Handy unscharf (Querformate bis 3-fach hochgezogen; Zwischengröße oder Hochkant-Zuschnitt), Verlauf im Hero animiert seine Höhe, schnelles Tippen in der Großansicht verschluckt Bilder, Wischen nach Zwei-Finger-Zoom, Content-Security-Policy, 404-Seite, Vorschaubilder für geteilte Links, Kontrast der leisen Labels.
+
 ## Albumseite (15.10.2026)
 - Kopf zweispaltig: links Label (Album-Nr. + Koordinaten) und Titel in Geist 200, rechts Kurztext, Steckbrief in Mono (Land · Region · Bilder) und „Zurück zur Karte“ (→ `karte.html?ort=<id>`) / „Alle Alben“
 - Galerie als Bildzeilen gleicher Höhe (wie Flickr/Google Fotos): Bilder werden nie beschnitten, Hoch- und Querformate mischen sich. Zeilenumbruch rechnet `js/album.js`, die Breiten verteilt CSS (`flex-grow` = Seitenverhältnis). Unter 560 px ein Bild pro Zeile. Darunter dezent Nummer + Titel.
@@ -120,7 +127,7 @@ Festlegungen hier haben Vorrang vor dem Projektbriefing.
 ## Veröffentlichung (15.10.2026)
 - GitHub Pages aus dem Branch `main`, Ordner `/` (root).
 - Eigene Domain `nicolasnovotny.de` seit 15.10.2026: registriert bei INWX, DNS dort (4 A-Einträge auf GitHub, `www` als CNAME auf `nicinovotny.github.io`, TXT `_github-pages-challenge-nicinovotny` zur Domain-Bestätigung). Datei `CNAME` im Repo nicht löschen, sonst fällt die Domain weg. HTTPS erzwungen.
-- `.nojekyll` im Repo: GitHub liefert die Dateien unverändert aus, ohne Jekyll-Verarbeitung.
+- ~~`.nojekyll`~~ → seit 24.12.2026 `_config.yml`: GitHub Pages lässt damit `CLAUDE.md`, `README.md`, `docs/`, `tools/` und `serve.json` auf der Webseite weg (im öffentlichen Repo bleiben sie lesbar). `.nojekyll` nicht wieder anlegen, sonst wirkt die Liste nicht. Neue interne Dateien dort unter `exclude` ergänzen; Seiten-Dateien nicht mit `_` beginnen lassen.
 
 ## Bilder einpflegen (15.10.2026)
 - Projekt-Skill `.claude/skills/bilder-einpflegen/` + Werkzeug `tools/images.mjs` (Node, `sharp` + `exif-reader`, nur lokal – die Seite selbst bleibt ohne Build-Schritt).

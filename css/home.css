@@ -259,12 +259,14 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
   }
   .hero__counter { margin: 0; }
   .hero__number { font-size: 1.5rem; }
-  .hero__progress { flex: 1; width: auto; max-width: 168px; }
-  .hero__controls .label[data-hero-demo] { display: none; }
+  /* Linie über den ganzen freien Platz, damit jeder Abschnitt gut zu treffen ist; „Auswahl 14:00“ entfällt dafür */
+  .hero__progress { flex: 1; width: auto; }
+  .hero__controls .label[data-hero-demo],
+  .hero__controls .label[data-hero-selection] { display: none; }
 
   .hero__corner { --corner-inset: 12px; }
   .hero__scroll-hint { display: none; }

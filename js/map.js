@@ -721,9 +721,13 @@ function bindEvents() {
     camera = clampCamera({ ...pan.cam, x: pan.cam.x - dx * s, y: pan.cam.y - dy * s });
     render();
   });
-  const endPan = () => { pan = null; };
-  root.addEventListener('pointerup', endPan);
-  root.addEventListener('pointercancel', endPan);
+  // am Fenster statt an der Karte: Loslassen über der Kopfzeile oder außerhalb beendet das Verschieben auch
+  const endPan = (event) => {
+    pan = null;
+    if (!root.contains(event.target)) panned = false;   // dort folgt kein Klick, der unterdrückt werden müsste
+  };
+  window.addEventListener('pointerup', endPan);
+  window.addEventListener('pointercancel', endPan);
   // Nach dem Verschieben keinen Marker „anklicken“
   root.addEventListener('click', (event) => {
     if (!panned) return;

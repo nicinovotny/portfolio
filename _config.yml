@@ -1,0 +1,9 @@
+# GitHub Pages: legt fest, was NICHT auf nicolasnovotny.de landet (interne Notizen und Werkzeuge).
+# Ersetzt .nojekyll. Alle übrigen Dateien werden unverändert ausgeliefert, Ordner mit _ oder . am Anfang nie.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - docs/
+  - tools/
+  - serve.json
+  - node_modules/
