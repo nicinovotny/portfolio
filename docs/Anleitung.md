@@ -61,6 +61,7 @@ Neue Einträge legt `import` nicht an. Dafür den Eintrag erst anlegen (Abschnit
 Weitere Befehle:
 
 ```bash
+node --no-warnings tools/images.mjs covers                          # nach Änderungen an Titelbildern oder Hero-Favoriten: Zwischengröße -1800 fürs Handy erzeugen
 node --no-warnings tools/images.mjs check                           # albums.json gegen die Dateien prüfen (auch: keine Metadaten in den Web-Fassungen)
 node --no-warnings tools/images.mjs backfill --entry lofoten-2024   # Aufnahmedaten aus den Originalen in _eingang/erledigt/ nachtragen
 ```
@@ -108,6 +109,7 @@ Pro Bild **zwei Dateien** mit demselben Namen, die kleine mit dem Zusatz `-1200`
 |---|---|---|
 | groß | lange Kante **2400 px** | `faroe-2024-06.webp` |
 | klein | **Breite 1200 px** | `faroe-2024-06-1200.webp` |
+| nur Titelbilder: mittel | Breite 1800 px | `faroe-2024-06-1800.webp` – erzeugt `images.mjs covers`, nicht von Hand |
 
 - Format **WebP**, Qualität ca. 80, Farbraum sRGB.
 - Hier **Metadaten entfernen** (GPS!). Die Aufnahmedaten dann von Hand unter `"exif"` eintragen.

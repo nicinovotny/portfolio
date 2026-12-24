@@ -6,8 +6,8 @@
 // Voriger/nächster Eintrag bleibt innerhalb der Collection. Die Großansicht steckt in js/lightbox.js.
 
 import {
-  canonicalId, collectionUrl, entryUrl, getCollection, getCollectionEntries, getCollections, getCover, getEntry, getRegions,
-  hasOwnPage, imageAttrs, imageUrl, regionPath,
+  canonicalId, collectionUrl, coverAttrs, entryUrl, getCollection, getCollectionEntries, getCollections, getCover, getEntry, getRegions,
+  hasOwnPage, imageUrl, regionPath,
 } from './data.js';
 import { KIND_LABELS, formatCoords, formatWhen, nameWithYear, pad2 } from './format.js';
 import { createGalleryItem, justifyGallery, loadGalleryImage } from './gallery.js';
@@ -181,9 +181,10 @@ function renderCrumbs(entry, collection, siblings) {
 /** Titelbild in voller Größe; war es schon vom Seitenübergang da, wird nur die passende Größe nachgeladen */
 function renderStage(entry) {
   const cover = getCover(entry);
-  const { src, srcset, width, height } = imageAttrs(entry, cover);
+  // 72 = Höhe der Bühne in css/entry.css (72svh)
+  const { src, srcset, sizes, width, height } = coverAttrs(entry, cover, { heightVh: 72, narrow: matchMedia('(max-width: 47.99rem)').matches });
   const img = el.cover;
-  Object.assign(img, { width, height, alt: cover.alt, sizes: '100vw' });
+  Object.assign(img, { width, height, alt: cover.alt, sizes });
   // Direkt aufgerufen (ohne Seitenübergang): gleich die passende Größe laden und weich einblenden,
   // sobald sie da ist – keine unscharfe Zwischenstufe (die fiel auf Retina-Bildschirmen auf)
   if (!img.getAttribute('src')) {

@@ -13,6 +13,8 @@ const IMAGE_BASE = new URL('../images/', import.meta.url);
 
 // Breiten für srcset: kleine Variante + volle Größe (lange Kante ca. 2400 px)
 const SMALL_WIDTH = 1200;
+// Zwischengröße nur für Titelbilder ("medium": true in albums.json, erzeugt von tools/images.mjs covers)
+const MEDIUM_WIDTH = 1800;
 
 // Umbenannte Einträge: alte Links (live geteilt) führen weiter auf den neuen
 const LEGACY_IDS = {
@@ -222,14 +224,38 @@ export function imageUrl(entry, image, width = image.width) {
  */
 export function imageAttrs(entry, image) {
   const small = Math.min(SMALL_WIDTH, image.width);
+  const medium = hasMedium(image) ? `${mediumUrl(entry, image)} ${MEDIUM_WIDTH}w, ` : '';
   return {
     crossOrigin: 'anonymous',
     src: imageUrl(entry, image, small),
-    srcset: `${imageUrl(entry, image, small)} ${small}w, ${imageUrl(entry, image)} ${image.width}w`,
+    srcset: `${imageUrl(entry, image, small)} ${small}w, ${medium}${imageUrl(entry, image)} ${image.width}w`,
     width: image.width,
     height: image.height,
     alt: image.alt,
   };
+}
+
+/** Zwischengröße vorhanden? Demo-Bilder liefert picsum in jeder Größe. */
+function hasMedium(image) {
+  return Boolean(image.medium) || (image.demo != null && image.width > MEDIUM_WIDTH);
+}
+
+function mediumUrl(entry, image) {
+  if (image.demo != null) return imageUrl(entry, image, MEDIUM_WIDTH);
+  return new URL(`${entry.id}/${image.file.replace(/(\.\w+)$/, `-${MEDIUM_WIDTH}$1`)}`, IMAGE_BASE).href;
+}
+
+/**
+ * Wie imageAttrs, für Bilder, die eine Fläche über die ganze Breite füllen (Hero, Bühne; object-fit: cover).
+ * Im Hochformat bestimmt die Höhe die Bildgröße: Ein Querformat wird dort viel breiter gezeichnet als der Bildschirm.
+ * @param heightVh  Höhe der Fläche in % der Fensterhöhe
+ * @param narrow    Handy: höchstens die Zwischengröße laden (die große Fassung wäre etwa doppelt so schwer)
+ */
+export function coverAttrs(entry, image, { heightVh, narrow }) {
+  const attrs = imageAttrs(entry, image);
+  if (narrow && hasMedium(image)) attrs.srcset = attrs.srcset.slice(0, attrs.srcset.lastIndexOf(', '));
+  attrs.sizes = `max(100vw, ${(heightVh * image.width / image.height).toFixed(1)}vh)`;
+  return attrs;
 }
 
 // ---------- Adressen ----------

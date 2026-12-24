@@ -8,7 +8,7 @@
 //   4. Die drei neuesten Alben + Kartenstreifen
 
 import {
-  collectionUrl, entryUrl, getCollectionCover, getCollectionEntries, getCollectionFrames, getCollections, getCover,
+  collectionUrl, coverAttrs, entryUrl, getCollectionCover, getCollectionEntries, getCollectionFrames, getCollections, getCover,
   getEntries, getHeroCollections, getMapEntries, getNewestEntries, hasOwnPage, imageAttrs,
 } from './data.js';
 import { formatCollectionCounts, nameWithYear, pad2 } from './format.js';
@@ -127,13 +127,12 @@ function buildSlides() {
     const img = document.createElement('img');
     img.alt = '';                   // Beschreibung steht im Alt-Text, sobald das Bild aktiv ist
     img.decoding = 'async';
-    img.sizes = '100vw';
     img.crossOrigin = 'anonymous';   // erlaubt das Messen der Helligkeit (auch bei den Demo-Bildern von picsum)
     if (index === 0) img.fetchPriority = 'high';
     applyFocus(img, pick);
     root.append(img);
     el.slides.append(root);
-    return { root, img, attrs: imageAttrs(pick.entry, pick.image), loaded: false };
+    return { root, img, attrs: coverAttrs(pick.entry, pick.image, { heightVh: 100, narrow: narrowQuery.matches }), loaded: false };
   });
 }
 
@@ -159,8 +158,8 @@ function load(index) {
   const slide = slides[index];
   if (!slide || slide.loaded) return;
   slide.loaded = true;
-  const { src, srcset, width, height } = slide.attrs;
-  Object.assign(slide.img, { width, height });
+  const { src, srcset, sizes, width, height } = slide.attrs;
+  Object.assign(slide.img, { width, height, sizes });
   slide.img.srcset = srcset;
   slide.img.src = src;
 }

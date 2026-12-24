@@ -90,7 +90,8 @@ Festlegungen hier haben Vorrang vor dem Projektbriefing.
 - Keine Vorab-Verbindung (`preconnect`) zu picsum mehr: Der Dienst wird nur noch kontaktiert, wenn wirklich ein Demo-Bild lädt.
 - Diashow: Fokus pausiert nur noch bei Tastaturbedienung, „Abspielen“ startet immer. Karte: Verschieben endet auch beim Loslassen außerhalb der Karte.
 - Fortschrittslinie am Handy über den ganzen freien Platz (Abschnitte 40 statt 13 px breit), dafür dort ohne „Auswahl 14:00“.
-- **Offen:** Titelbilder am Handy unscharf (Querformate bis 3-fach hochgezogen; Zwischengröße oder Hochkant-Zuschnitt), Verlauf im Hero animiert seine Höhe, schnelles Tippen in der Großansicht verschluckt Bilder, Wischen nach Zwei-Finger-Zoom, Content-Security-Policy, 404-Seite, Vorschaubilder für geteilte Links, Kontrast der leisen Labels.
+- **Zwischengröße für Titelbilder:** Titelbilder der Alben, Collection-Cover und Hero-Favoriten haben zusätzlich `-1800.webp` (Feld `"medium": true`, Befehl `node tools/images.mjs covers`; Bilder unter 2100 px Breite nicht). `coverAttrs` in `js/data.js` rechnet die Höhe der Fläche mit ein. Am Handy ist 1800 die Obergrenze (im Schnitt ca. 235 KB statt 110 KB bei 1200, 2400 wären ca. 570 KB). Querformate werden im Hero am 3-fach-Display noch ca. 2-fach vergrößert; schärfer nur mit Hochkant-Zuschnitt aus den Originalen. Erzeugt aus den 2400er-Fassungen, weil die Originale nur am PC liegen.
+- **Offen:** Verlauf im Hero animiert seine Höhe, schnelles Tippen in der Großansicht verschluckt Bilder, Wischen nach Zwei-Finger-Zoom, Content-Security-Policy, 404-Seite, Vorschaubilder für geteilte Links, Kontrast der leisen Labels.
 
 ## Albumseite (15.10.2026)
 - Kopf zweispaltig: links Label (Album-Nr. + Koordinaten) und Titel in Geist 200, rechts Kurztext, Steckbrief in Mono (Land · Region · Bilder) und „Zurück zur Karte“ (→ `karte.html?ort=<id>`) / „Alle Alben“

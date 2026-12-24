@@ -15,6 +15,9 @@
 //                                                         für albums.json aus (inkl. Aufnahmedaten)
 //   node tools/images.mjs backfill --entry <id> [--prefix <p>] [--dates] [--force]
 //        Aufnahmedaten vorhandener Bilder aus den Originalen in images/_eingang/erledigt/<p>__… nachtragen
+//   node tools/images.mjs covers
+//        Zwischengröße -1800.webp für alle Titelbilder und Hero-Favoriten erzeugen (Feld "medium" in albums.json).
+//        Nach jeder Änderung an "cover" oder "heroFavorites" ausführen; vorhandene Fassungen bleiben unberührt.
 //   node tools/images.mjs check                            albums.json gegen die Bilddateien prüfen
 //
 // inspect, convert, backfill und check geben JSON aus, damit Claude (Skill „bilder-einpflegen“) sie
@@ -43,7 +46,10 @@ const PREVIEWS = join(tmpdir(), 'portfolio-vorschau');
 // Exportgrößen – müssen zu js/data.js passen (SMALL_WIDTH)
 const LARGE_EDGE = 2400;
 const SMALL_WIDTH = 1200;
+const MEDIUM_WIDTH = 1800;       // nur Titelbilder: füllen am Handy die Höhe und brauchen mehr als 1200 px
+const MEDIUM_MIN_SOURCE = 2100;  // schmalere Bilder: Zwischengröße lohnt nicht, die große Fassung reicht
 const QUALITY_LARGE = 82;
+const QUALITY_MEDIUM = 78;
 const QUALITY_SMALL = 75;
 
 const INPUT_TYPES = new Set(['.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp', '.avif', '.heic', '.heif']);
@@ -590,6 +596,42 @@ async function backfill(args) {
   print({ entry: entry.id, dry: Boolean(options.dry), originals: originals.length, ownImages: own.length, report, dates });
 }
 
+// ---------- covers ----------
+
+/** Alle eigenen Bilder, die groß als Titelbild erscheinen: Titelbilder der Alben, Collection-Cover, Hero-Favoriten */
+function coverImages(data) {
+  const found = new Map();
+  const add = (entry, image) => { if (image && image.demo == null) found.set(`${entry.id}/${image.id}`, { entry, image }); };
+  const albums = new Set((data.collections ?? []).filter((c) => c.layout === 'albums').map((c) => c.id));
+  for (const entry of data.entries) if (albums.has(entry.collection)) add(entry, entry.images[entry.cover ?? 0]);
+  for (const collection of data.collections ?? []) {
+    for (const ref of [collection.cover, ...(collection.heroFavorites ?? []).map((f) => f.image)].filter(Boolean)) {
+      const [entryId, imageId] = ref.split('/');
+      const entry = data.entries.find((e) => e.id === entryId);
+      if (entry) add(entry, entry.images.find((i) => i.id === imageId));
+    }
+  }
+  return [...found.values()].filter(({ image }) => image.width >= MEDIUM_MIN_SOURCE);
+}
+
+const withSuffix = (file, width) => file.replace(/(\.\w+)$/, `-${width}$1`);
+
+async function covers() {
+  const data = readAlbums();
+  const created = [];
+  for (const { entry, image } of coverImages(data)) {
+    const source = join(IMAGES, entry.id, image.file);
+    const target = withSuffix(source, MEDIUM_WIDTH);
+    if (!existsSync(target)) {
+      const out = await sharp(source).resize({ width: MEDIUM_WIDTH }).webp({ quality: QUALITY_MEDIUM, effort: 5 }).toFile(target);
+      created.push({ image: `${entry.id}/${image.id}`, kb: Math.round(out.size / 1024) });
+    }
+    if (!image.medium) entry.images[entry.images.indexOf(image)] = insertAfter(image, 'height', { medium: true });
+  }
+  writeAlbumsFile(ALBUMS, data);
+  print({ created });
+}
+
 // ---------- check ----------
 
 async function check() {
@@ -641,7 +683,12 @@ async function check() {
       if (!image.exif) warnings.push(`${label}: keine Aufnahmedaten (backfill oder von Hand ergänzen).`);
       const large = join(IMAGES, entry.id, image.file);
       const small = large.replace(/(\.\w+)$/, `-${SMALL_WIDTH}$1`);
+      const medium = withSuffix(large, MEDIUM_WIDTH);
       referenced.add(basename(large)).add(basename(small));
+      if (image.medium) {
+        referenced.add(basename(medium));
+        if (!existsSync(medium)) errors.push(`${label}: Zwischengröße -${MEDIUM_WIDTH} fehlt (node tools/images.mjs covers).`);
+      }
       if (!existsSync(large)) { errors.push(`${label}: Datei fehlt (images/${entry.id}/${image.file}).`); continue; }
       if (image.width > SMALL_WIDTH && !existsSync(small)) errors.push(`${label}: kleine Fassung -${SMALL_WIDTH} fehlt.`);
       const meta = await sharp(large).metadata();
@@ -649,7 +696,7 @@ async function check() {
         errors.push(`${label}: Maße in albums.json ${image.width}×${image.height}, Datei hat ${meta.width}×${meta.height}.`);
       }
       // Veröffentlichte Dateien dürfen keine Metadaten tragen (Datenschutz: GPS, Seriennummern)
-      for (const file of [large, small].filter(existsSync)) {
+      for (const file of [large, medium, small].filter(existsSync)) {
         const { exif, xmp, iptc } = await sharp(file).metadata();
         if (exif || xmp || iptc) errors.push(`${label}: ${basename(file)} enthält noch Metadaten (EXIF/XMP/IPTC, evtl. GPS) – neu umwandeln.`);
       }
@@ -693,6 +740,10 @@ async function check() {
     if (collection.published && !collection.heroFavorites?.length) warnings.push(`${where}: keine Hero-Favoriten – erscheint nicht im Hero der Startseite.`);
   }
 
+  for (const { entry, image } of coverImages(data)) {
+    if (!image.medium) warnings.push(`Titelbild ${entry.id}/${image.id}: Zwischengröße fehlt, am Handy unscharf (node tools/images.mjs covers).`);
+  }
+
   const totals = {
     collections: data.collections?.length ?? 0,
     entries: data.entries.length,
@@ -707,6 +758,6 @@ async function check() {
 // ---------- Start ----------
 
 const [command, ...args] = process.argv.slice(2);
-const commands = { import: importImages, inspect, convert, backfill, check };
-if (!commands[command]) fail('Befehl: import | inspect | convert --entry <id> <dateien…> | backfill --entry <id> | check');
+const commands = { import: importImages, inspect, convert, backfill, covers, check };
+if (!commands[command]) fail('Befehl: import | inspect | convert --entry <id> <dateien…> | backfill --entry <id> | covers | check');
 await commands[command](args);
