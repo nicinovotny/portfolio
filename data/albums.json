@@ -48,14 +48,13 @@
     },
     {
       "id": "portrait",
-      "name": "Portrait",
+      "name": "People",
       "order": 4,
       "published": true,
-      "text": "Menschen vor der Kamera – von Hochzeiten bis zu Halloween-Porträts.",
+      "text": "Menschen vor der Kamera – eine Hochzeit, Freunde und ab und zu ich selbst.",
       "cover": null,
       "heroFavorites": [
-        { "image": "wedding-1-2026/01", "focus": [50, 50] },
-        { "image": "wedding-2-2026/03", "focus": [50, 50] }
+        { "image": "wedding-1-2026/01", "focus": [50, 50], "focusMobile": [65, 50] }
       ]
     },
     {
@@ -155,23 +154,9 @@
         { "id": "08", "file": "bernese-oberland-2026-08.webp", "width": 2400, "height": 1600, "title": "Lauterbrunnental", "alt": "Sonnige Wiesen mit Holzhütten, dahinter das tief eingeschnittene Tal zwischen Felswänden", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 32.5, "aperture": 8, "shutter": "1/500", "iso": 320, "film": null, "source": "file" } },
         { "id": "09", "file": "bernese-oberland-2026-09.webp", "width": 1600, "height": 2400, "title": "Staubbachfall", "alt": "Dorfstraße in Lauterbrunnen vor der hohen Felswand, über die der Staubbachfall stürzt", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 49.9, "aperture": 8, "shutter": "1/400", "iso": 1000, "film": null, "source": "file" } },
         { "id": "10", "file": "bernese-oberland-2026-10.webp", "width": 1600, "height": 2400, "title": "Rennporsche im Dorf", "alt": "Roter Porsche 911 mit Startnummer 69 auf einer Dorfstraße unter Schweizer und Berner Fahne", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 53.9, "aperture": 8, "shutter": "1/400", "iso": 2500, "film": null, "source": "file" } },
-        { "id": "11", "file": "bernese-oberland-2026-11.webp", "width": 2400, "height": 1600, "title": "Lauterbrunnen in der Dämmerung", "alt": "Weg hinunter nach Lauterbrunnen mit Kirche, rechts der Staubbachfall, rosa Abendhimmel", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 24, "aperture": 8, "shutter": "1/400", "iso": 1250, "film": null, "source": "file" } }
-      ]
-    },
-    {
-      "id": "wedding-2-2026",
-      "kind": "shoot",
-      "name": "Joelle & Luca",
-      "collection": "portrait",
-      "year": 2026,
-      "coords": null,
-      "text": "Eine Hochzeit im Freundeskreis: Getting Ready, Trauung und die ruhigen Momente zwischendurch.",
-      "cover": 0,
-      "images": [
-        { "id": "01", "file": "wedding-2-2026-01.webp", "width": 1600, "height": 2400, "title": "Locken im Licht", "alt": "Porträt einer Frau mit lockigem Haar", "demo": 1027 },
-        { "id": "02", "file": "wedding-2-2026-02.webp", "width": 1600, "height": 2400, "title": "Im Profil", "alt": "Frau im Profil vor hellem Hintergrund", "demo": 996 },
-        { "id": "03", "file": "wedding-2-2026-03.webp", "width": 2400, "height": 1600, "title": "Sonne am Nachmittag", "alt": "Frau sitzt im warmen Sonnenlicht", "demo": 777 },
-        { "id": "04", "file": "wedding-2-2026-04.webp", "width": 2400, "height": 1600, "title": "Auf dem Feld", "alt": "Frau mit Sonnenbrille auf einem Feld", "demo": 64 }
+        { "id": "11", "file": "bernese-oberland-2026-11.webp", "width": 2400, "height": 1600, "title": "Lauterbrunnen in der Dämmerung", "alt": "Weg hinunter nach Lauterbrunnen mit Kirche, rechts der Staubbachfall, rosa Abendhimmel", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 24, "aperture": 8, "shutter": "1/400", "iso": 1250, "film": null, "source": "file" } },
+        { "id": "12", "file": "bernese-oberland-2026-12.webp", "width": 1600, "height": 2400, "title": "Kochen am Pass", "alt": "Mann kocht im Gegenlicht an einem Campingtisch über dem Tal", "tags": ["portrait"], "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 28.6, "aperture": 8, "shutter": "1/500", "iso": 250, "film": null, "source": "file" } },
+        { "id": "13", "file": "bernese-oberland-2026-13.webp", "width": 1600, "height": 2400, "title": "Unterwegs vor dem Eiger", "alt": "Wanderer mit rotem Rucksack und Kamera vor dem Eiger", "tags": ["portrait"], "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 31.9, "aperture": 5.6, "shutter": "1/500", "iso": 100, "film": null, "source": "file" } }
       ]
     },
     {
@@ -184,10 +169,13 @@
       "text": "Eine Hochzeit im Freundeskreis – zwischen offiziellen Bildern und den Augenblicken, die keiner geplant hat.",
       "cover": 0,
       "images": [
-        { "id": "01", "file": "wedding-1-2026-01.webp", "width": 2400, "height": 1600, "title": "Auf der Bank", "alt": "Paar sitzt auf einer Bank am Strand", "demo": 129 },
-        { "id": "02", "file": "wedding-1-2026-02.webp", "width": 2400, "height": 1600, "title": "Herz in der Sonne", "alt": "Hände formen ein Herz vor der Sonne", "demo": 815 },
-        { "id": "03", "file": "wedding-1-2026-03.webp", "width": 1600, "height": 2400, "title": "Spaziergang am Strand", "alt": "Paar spaziert am Strand", "demo": 1001 },
-        { "id": "04", "file": "wedding-1-2026-04.webp", "width": 1600, "height": 2400, "title": "Gegenlicht", "alt": "Frau im Gegenlicht auf einer Wiese", "demo": 65 }
+        { "id": "01", "file": "wedding-1-2026-01.webp", "width": 2400, "height": 1600, "medium": true, "title": "Vor dem Torbogen", "alt": "Brautpaar an einem roten VW Corrado vor einem alten steinernen Torbogen", "exif": { "camera": "Sony α7 IV", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/1000", "iso": 80, "film": null, "source": "file" } },
+        { "id": "02", "file": "wedding-1-2026-02.webp", "width": 2400, "height": 1600, "title": "An der alten Mauer", "alt": "Brautpaar umarmt sich mit Brautstrauß auf einer Wiese vor einer Steinmauer", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 70, "aperture": 4, "shutter": "1/500", "iso": 200, "film": null, "source": "file" } },
+        { "id": "03", "file": "wedding-1-2026-03.webp", "width": 1600, "height": 2400, "title": "Strauß in der Luft", "alt": "Bräutigam hebt die Braut hoch, sie streckt den Brautstrauß in die Höhe", "exif": { "camera": "Sony α7 IV", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 42.5, "aperture": 2.8, "shutter": "1/500", "iso": 80, "film": null, "source": "file" } },
+        { "id": "04", "file": "wedding-1-2026-04.webp", "width": 1600, "height": 2400, "title": "Stirn an Stirn", "alt": "Brautpaar mit geschlossenen Augen, Stirn an Stirn, ihre Hand auf seiner Brust", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 70, "aperture": 4, "shutter": "1/400", "iso": 100, "film": null, "source": "file" } },
+        { "id": "05", "file": "wedding-1-2026-05.webp", "width": 1920, "height": 2400, "title": "Auf Händen getragen", "alt": "Bräutigam trägt die lachende Braut über das Kopfsteinpflaster", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 85, "aperture": 4, "shutter": "1/400", "iso": 200, "film": null, "source": "file" } },
+        { "id": "06", "file": "wedding-1-2026-06.webp", "width": 1920, "height": 2400, "title": "Blick zurück", "alt": "Braut blickt lächelnd über die Schulter, Hand in Hand mit dem Bräutigam", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 200, "aperture": 4, "shutter": "1/400", "iso": 125, "film": null, "source": "file" } },
+        { "id": "07", "file": "wedding-1-2026-07.webp", "width": 1600, "height": 2400, "title": "Zwischen den Blüten", "alt": "Brautpaar Nase an Nase, vorne unscharfe Blüten", "exif": { "camera": "Sony α7 IV", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/200", "iso": 80, "film": null, "source": "file" } }
       ]
     },
     {
@@ -220,7 +208,8 @@
         { "id": "14", "file": "bergen-2026-14.webp", "width": 2400, "height": 1600, "medium": true, "title": "Am Gletschersee", "alt": "Wanderer steht auf einem Felsen am dunklen Bergsee vor verschneiten Gipfeln", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 24, "aperture": 8, "shutter": "1/320", "iso": 160, "film": null, "source": "file" } },
         { "id": "15", "file": "bergen-2026-15.webp", "width": 1600, "height": 2400, "title": "Gletscher zwischen den Felsen", "alt": "Verschneite Felswände, dazwischen eine Gletscherzunge unter aufreißenden Wolken", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 8, "shutter": "1/640", "iso": 160, "film": null, "source": "file" } },
         { "id": "16", "file": "bergen-2026-16.webp", "width": 2400, "height": 1600, "title": "Ort am Fjordende", "alt": "Blick von oben über junges Birkengrün auf einen Ort am Ende eines Fjords unter Schneebergen", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 26, "aperture": 9, "shutter": "1/400", "iso": 200, "film": null, "source": "file" } },
-        { "id": "17", "file": "bergen-2026-17.webp", "width": 1600, "height": 2400, "title": "Häuschen im Abendlicht", "alt": "Weißes Haus am Ufer unter einem Berghang, darüber rosa leuchtende Abendwolken", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 200, "aperture": 4.5, "shutter": "1/800", "iso": 640, "film": null, "source": "file" } }
+        { "id": "17", "file": "bergen-2026-17.webp", "width": 1600, "height": 2400, "title": "Häuschen im Abendlicht", "alt": "Weißes Haus am Ufer unter einem Berghang, darüber rosa leuchtende Abendwolken", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 200, "aperture": 4.5, "shutter": "1/800", "iso": 640, "film": null, "source": "file" } },
+        { "id": "18", "file": "bergen-2026-18.webp", "width": 2400, "height": 1600, "title": "Am Fjord", "alt": "Mann mit Cordkappe blickt zur Seite, dahinter Fjord und Hängebrücke", "tags": ["portrait"], "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/1250", "iso": 100, "film": null, "source": "file" } }
       ]
     },
     {
@@ -434,6 +423,19 @@
       ]
     },
     {
+      "id": "stuttgart-2025",
+      "kind": "shoot",
+      "name": "Stuttgart",
+      "collection": "portrait",
+      "year": 2025,
+      "coords": null,
+      "text": "Ein Abend mit Motorrad und rotem Licht in Stuttgart.",
+      "cover": 0,
+      "images": [
+        { "id": "01", "file": "stuttgart-2025-01.webp", "width": 1601, "height": 2400, "title": "Rotes Licht", "alt": "Motorradfahrer mit offenem Visier unter roten Leuchtstreifen", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/10", "iso": 2000, "film": null, "source": "file" } }
+      ]
+    },
+    {
       "id": "s1000rr-porsche-2025",
       "kind": "shoot",
       "name": "BMW S 1000 RR & Porsche",
@@ -467,6 +469,19 @@
       ]
     },
     {
+      "id": "nebelhorn-2024",
+      "kind": "shoot",
+      "name": "Nebelhorn",
+      "collection": "portrait",
+      "year": 2024,
+      "coords": null,
+      "text": "Ein sonniger Wintertag auf dem Nebelhorn im Allgäu.",
+      "cover": 0,
+      "images": [
+        { "id": "01", "file": "nebelhorn-2024-01.webp", "width": 1350, "height": 2400, "title": "Sonne im Schnee", "alt": "Mann mit Sonnenbrille und hellem Hoodie lacht vor verschneiten Bergen", "exif": { "camera": "Sony α7R III", "lens": "FE 70-200mm F4 G OSS", "focal": 198, "aperture": 7.1, "shutter": "1/2000", "iso": 400, "film": null, "source": "file" } }
+      ]
+    },
+    {
       "id": "lofoten-2024",
       "kind": "trip",
       "name": "Lofoten",
@@ -494,7 +509,8 @@
         { "id": "12", "file": "lofoten-2024-12.webp", "width": 1601, "height": 2400, "title": "Milchstraße über dem Strand", "alt": "Milchstraße über einem Strand mit Felsen und Bergen, unten eine Person mit Stirnlampe", "exif": { "camera": "Sony α7R III", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 14.6, "aperture": 2.8, "shutter": "13", "iso": 16000, "film": null, "source": "file" } },
         { "id": "13", "file": "lofoten-2024-13.webp", "width": 1601, "height": 2400, "title": "Über der Kvalvika", "alt": "Zwei Wanderer auf einem Felsen über der Bucht Kvalvika im Gegenlicht", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 44.6, "aperture": 9, "shutter": "1/160", "iso": 100, "film": null, "source": "file" } },
         { "id": "14", "file": "lofoten-2024-14.webp", "width": 2400, "height": 1601, "title": "Wasserfall im Herbst", "alt": "Kaskade über dunkle Felsen zwischen herbstlich gelben Birken", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 24, "aperture": 8, "shutter": "3.2", "iso": 100, "film": null, "source": "file" } },
-        { "id": "15", "file": "lofoten-2024-15.webp", "width": 2400, "height": 1601, "title": "Auf dem Fels am Meer", "alt": "Wanderer auf einem dunklen Felsen an der Brandung vor grünen Bergen unter Abendwolken", "exif": { "camera": "Sony α7R III", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 24, "aperture": 2.8, "shutter": "1/640", "iso": 125, "film": null, "source": "file" } }
+        { "id": "15", "file": "lofoten-2024-15.webp", "width": 2400, "height": 1601, "title": "Auf dem Fels am Meer", "alt": "Wanderer auf einem dunklen Felsen an der Brandung vor grünen Bergen unter Abendwolken", "exif": { "camera": "Sony α7R III", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 24, "aperture": 2.8, "shutter": "1/640", "iso": 125, "film": null, "source": "file" } },
+        { "id": "16", "file": "lofoten-2024-16.webp", "width": 1601, "height": 2400, "title": "Pilot im Abendlicht", "alt": "Mann mit Videobrille steuert eine Drohne vor einer Felswand am Meer", "tags": ["portrait"], "exif": { "camera": "Sony α7R III", "lens": "FE 85mm F1.8", "focal": 85, "aperture": 1.8, "shutter": "1/1000", "iso": 100, "film": null, "source": "file" } }
       ]
     },
     {
@@ -549,7 +565,8 @@
         { "id": "10", "file": "scotland-2024-10.webp", "width": 2400, "height": 1601, "title": "Wasserfall in Glencoe", "alt": "Weiß schäumender Wasserfall über dunkle Felsen vor den steilen Bergen von Glencoe", "exif": { "camera": "Sony α7R III", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 14.6, "aperture": 22, "shutter": "1/6", "iso": 50, "film": null, "source": "file" } },
         { "id": "11", "file": "scotland-2024-11.webp", "width": 2400, "height": 1601, "title": "Kilchurn Castle", "alt": "Burgruine Kilchurn am Ufer von Loch Awe vor einem grasbewachsenen Berg", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 8, "shutter": "1/500", "iso": 100, "film": null, "source": "file" } },
         { "id": "12", "file": "scotland-2024-12.webp", "width": 2400, "height": 1601, "title": "Castle Stalker", "alt": "Turmhaus Castle Stalker auf einer kleinen Insel, Berge im rosa Abenddunst spiegeln sich im Wasser", "exif": { "camera": "Sony α7R III", "lens": "FE 70-200mm F4 G OSS", "focal": 96, "aperture": 7.1, "shutter": "1/320", "iso": 125, "film": null, "source": "file" } },
-        { "id": "13", "file": "scotland-2024-13.webp", "width": 1800, "height": 2400, "title": "McCaig's Tower über Oban", "alt": "Luftbild des runden McCaig's Tower über den Dächern und dem Hafen von Oban", "exif": { "camera": "DJI Mavic Air 2", "lens": "24.0 mm f/2.8", "focal": 4.5, "aperture": 2.8, "shutter": "1/160", "iso": 100, "film": null, "source": "file" } }
+        { "id": "13", "file": "scotland-2024-13.webp", "width": 1800, "height": 2400, "title": "McCaig's Tower über Oban", "alt": "Luftbild des runden McCaig's Tower über den Dächern und dem Hafen von Oban", "exif": { "camera": "DJI Mavic Air 2", "lens": "24.0 mm f/2.8", "focal": 4.5, "aperture": 2.8, "shutter": "1/160", "iso": 100, "film": null, "source": "file" } },
+        { "id": "14", "file": "scotland-2024-14.webp", "width": 1602, "height": 2400, "title": "Im Moor", "alt": "Mann mit Rucksack geht lächelnd durch herbstliches Moor", "tags": ["portrait"], "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 3.2, "shutter": "1/3200", "iso": 400, "film": null, "source": "file" } }
       ]
     },
     {
@@ -578,7 +595,8 @@
         { "id": "10", "file": "seiser-alm-2024-10.webp", "width": 2400, "height": 1601, "title": "Hütte am Passo Giau", "alt": "Berghütte auf einer grünen Kuppe vor einem wolkenverhangenen Felsgipfel", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 38.7, "aperture": 2.8, "shutter": "1/3200", "iso": 200, "film": null, "source": "file" } },
         { "id": "11", "file": "seiser-alm-2024-11.webp", "width": 2400, "height": 1601, "title": "Cadini im Abendrot", "alt": "Zackige Gipfel der Cadini di Misurina leuchten im Abendlicht, rechts ein Pfad am Grat", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 36.3, "aperture": 2.8, "shutter": "1/500", "iso": 200, "film": null, "source": "file" } },
         { "id": "12", "file": "seiser-alm-2024-12.webp", "width": 2400, "height": 1601, "title": "Cinque Torri", "alt": "Freistehende Felstürme über steinigem Hang unter grauen Wolken", "exif": { "camera": "Sony α7R III", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 14.6, "aperture": 8, "shutter": "1/250", "iso": 100, "film": null, "source": "file" } },
-        { "id": "13", "file": "seiser-alm-2024-13.webp", "width": 1600, "height": 1104, "title": "Drei Zinnen von oben", "alt": "Luftbild der Drei Zinnen mit Serpentinenstraße im warmen Gegenlicht", "exif": { "camera": "DJI Mavic Air 2", "lens": null, "focal": null, "aperture": null, "shutter": null, "iso": null, "film": null, "source": "manual" } }
+        { "id": "13", "file": "seiser-alm-2024-13.webp", "width": 1600, "height": 1104, "title": "Drei Zinnen von oben", "alt": "Luftbild der Drei Zinnen mit Serpentinenstraße im warmen Gegenlicht", "exif": { "camera": "DJI Mavic Air 2", "lens": null, "focal": null, "aperture": null, "shutter": null, "iso": null, "film": null, "source": "manual" } },
+        { "id": "14", "file": "seiser-alm-2024-14.webp", "width": 1601, "height": 2400, "title": "Gelbe Jacke im Nebel", "alt": "Mann in gelber Regenjacke im Profil vor einem Gipfel in Wolken", "tags": ["portrait"], "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 60.8, "aperture": 2.8, "shutter": "1/2000", "iso": 200, "film": null, "source": "file" } }
       ]
     },
     {
@@ -664,7 +682,7 @@
       "id": "halloween-2023",
       "kind": "shoot",
       "name": "Halloween",
-      "collection": "portrait",
+      "collection": "creative",
       "year": 2023,
       "coords": null,
       "text": "Ein Halloween-Shooting mit Licht, Schatten und ein paar Requisiten.",

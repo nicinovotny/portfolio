@@ -317,8 +317,9 @@ Nici: kurzes Einfrieren und schwarze Bühne beim Öffnen eines Eintrags. Gefunde
 - Nici fotografiert hauptsächlich Landschaft (vom einzelnen Fotospot bis zwei Wochen Reise), dazu viel Motorräder, zuletzt Kreatives bei der Fotoinitiative, Porträts (Hochzeiten, Halloween) und Tiere nebenbei. Die fünf Collections bleiben.
 - **Landscape heißt jetzt „Landscape & Travel“** (Städte wie Seoul und Stockholm gehören damit klar dazu). Landschaft steht vorn, weil sie der Schwerpunkt ist. ID `landscape`, Adressen und Tags bleiben. Zwischen „&“ und „Travel“ steht in `albums.json` ein geschütztes Leerzeichen, damit der Name am Handy überall als „Landscape / & Travel“ umbricht.
 - Collections-Liste der Startseite: Unter 64rem gilt die Höhenbegrenzung der aktiven Zeile nicht mehr, sie schnitt am Handy das Textende ab.
-- **Reihenfolge:** Landscape, Automotive, Creative, Portrait, Wildlife (`order`).
+- **Reihenfolge:** Landscape, Automotive, Creative, People, Wildlife (`order`).
+- **Portrait heißt jetzt „People“** (25.12.2026): Nici sieht sich nicht als Porträtfotograf; „Weddings“ wäre bei zwei Hochzeiten zu eng. Hinein kommen die Hochzeiten, Bilder von Nici selbst und alles Weitere mit Menschen. ID `portrait`, Adressen und Tag bleiben.
 - **Album oder Einzelbild in Landscape:** Die Zahl der starken Bilder entscheidet, nicht die Dauer. Ab etwa 4 Bildern eigenes Album (`trip`, mit Kartenpunkt), bei 1–3 Bildern ein `frame` ohne `coords`; es erscheint unter den Alben als „Weitere Bilder“. Dort steht nur Titel und Jahr, deshalb gehört der Ort in den Bildtitel.
-- **Halloween gehört zu Portrait.** Besonders kreative Bilder daraus können per Tag `creative` zusätzlich in Creative erscheinen.
-- **Creative ist für die Fotoinitiative** und bis zu den ersten Bildern ausgeblendet (`"published": false`). Beim Einblenden: `published` auf `true`, Hero-Favorit setzen, „Creative“ in die Beschreibungen von `index.html` und `collections.html` aufnehmen (je zweimal).
+- **Halloween gehört zu Creative** (Shooting mit Pyro; am 24.12. kurz bei Portrait). Bilder, auf denen vor allem die Person wirkt, können per Tag `portrait` zusätzlich in People erscheinen.
+- **Creative ist für Halloween und die Fotoinitiative** und bis zu den ersten eigenen Bildern ausgeblendet (`"published": false`). Beim Einblenden: `published` auf `true`, Hero-Favorit setzen, „Creative“ in die Beschreibungen von `index.html` und `collections.html` aufnehmen (je zweimal).
 - **Wildlife** bleibt eine kleine Auswahl getaggter Bilder aus den Alben; der Demo-Bär ist gestrichen.
