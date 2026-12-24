@@ -13,12 +13,13 @@ Alle Befehle laufen im Projektordner (Repo-Wurzel). Kommuniziere auf Deutsch. Sp
 
 ## Begriffe
 
-- **Collection** (`collections` in `albums.json`): Landscape, Automotive, Wildlife, Portrait, Creative.
+- **Collection** (`collections` in `albums.json`): Landscape & Travel (ID `landscape`, im Folgenden kurz Landscape), Automotive, Creative (Fotoinitiative, bis zu den ersten Bildern ausgeblendet – Schritte zum Einblenden in `docs/Entscheidungen.md`, „Struktur nach Schwerpunkten“), Portrait, Wildlife.
 - **Eintrag** (`entries`) mit `kind`:
   - `trip`: Ort steht im Mittelpunkt (auch ein Tagesausflug)
   - `shoot`: Motiv, Person oder Thema, ein Termin
   - `frame`: einzelnes Bild ohne Zusammenhang
   - Entscheidend ist die Absicht, nicht die Dauer.
+  - **Landscape:** ab etwa 4 starken Bildern ein `trip` (Album mit Kartenpunkt), auch bei nur einem Fotospot. Bei 1–3 Bildern ein `frame` ohne `coords`; es erscheint unter „Weitere Bilder“. Dort steht nur Titel und Jahr, deshalb den Ort in den Bildtitel nehmen.
 - **Alben und Bildwand:** Nur Collections mit `"layout": "albums"` (Landscape) zeigen Einträge als Alben mit eigener Seite. Alle anderen (Automotive, Wildlife, Portrait, Creative) sind eine Bildwand: alle Bilder gemeinsam, unter jedem Titel und Herkunft („Aprilia Tuono 660 · 2022“). Einträge dort trotzdem pro Termin als `shoot` anlegen (Name und Jahr bilden die Herkunftszeile), auch mit nur 1–3 Bildern. Gute Bildtitel sind hier besonders wichtig.
 - **Heimat-Collection** `collection` (Pflicht), dazu optional `alsoIn`: Dort erscheint der ganze Eintrag zusätzlich als Kachel.
 - **Tags am Bild** (`tags`):

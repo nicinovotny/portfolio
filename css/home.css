@@ -471,7 +471,8 @@
     padding: 1.5rem 0;
   }
   .home-collection .home-collection__name { color: var(--color-text); }
-  .home-collection .home-collection__detail { max-height: none; margin-top: 10px; opacity: 1; }
+  .home-collection .home-collection__detail,
+  .home-collection.is-active .home-collection__detail { max-height: none; margin-top: 10px; opacity: 1; }
   .home-collection.is-active .home-collection__number { color: var(--color-text-2); }
   .home-collection.is-active .home-collection__arrow {
     background: transparent;

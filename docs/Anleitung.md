@@ -22,7 +22,7 @@ Nach dem Push ist die Seite nach etwa einer Minute online aktualisiert.
 
 So ist `data/albums.json` aufgebaut (Details in `docs/Umbau-Spezifikation.md`):
 
-- **`collections`:** Landscape, Automotive, Wildlife, Portrait, Creative.
+- **`collections`:** Landscape & Travel (ID `landscape`), Automotive, Creative (vorerst ausgeblendet), Portrait, Wildlife.
   - `published` schaltet eine Collection sichtbar.
   - `heroFavorites` sind die Bilder für die Startseite.
 - **`entries`:** alle Einträge.

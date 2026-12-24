@@ -312,3 +312,13 @@ Nici: kurzes Einfrieren und schwarze Bühne beim Öffnen eines Eintrags. Gefunde
 - Wildlife: getaggt `iceland-2021/08` (Papageientaucher), `stockholm-2021/05` (Möwe), `scotland-2024/04` (Highland-Rind), dazu der Demo-Bär – 4 Bilder.
 - Wildlife-Hero (und damit Titelbild der Collection): Highland-Rind `scotland-2024/04`, Fokus 50/40 – statt des Demo-Bären, der nur noch in der Bildwand steht.
 - Hochzeiten nach dem Paar benannt (Nici): `wedding-1-2026` = „Jan & Meike“ (früher im Jahr), `wedding-2-2026` = „Joelle & Luca“. IDs bleiben.
+
+### Struktur nach Schwerpunkten (24.12.2026)
+- Nici fotografiert hauptsächlich Landschaft (vom einzelnen Fotospot bis zwei Wochen Reise), dazu viel Motorräder, zuletzt Kreatives bei der Fotoinitiative, Porträts (Hochzeiten, Halloween) und Tiere nebenbei. Die fünf Collections bleiben.
+- **Landscape heißt jetzt „Landscape & Travel“** (Städte wie Seoul und Stockholm gehören damit klar dazu). Landschaft steht vorn, weil sie der Schwerpunkt ist. ID `landscape`, Adressen und Tags bleiben. Zwischen „&“ und „Travel“ steht in `albums.json` ein geschütztes Leerzeichen, damit der Name am Handy überall als „Landscape / & Travel“ umbricht.
+- Collections-Liste der Startseite: Unter 64rem gilt die Höhenbegrenzung der aktiven Zeile nicht mehr, sie schnitt am Handy das Textende ab.
+- **Reihenfolge:** Landscape, Automotive, Creative, Portrait, Wildlife (`order`).
+- **Album oder Einzelbild in Landscape:** Die Zahl der starken Bilder entscheidet, nicht die Dauer. Ab etwa 4 Bildern eigenes Album (`trip`, mit Kartenpunkt), bei 1–3 Bildern ein `frame` ohne `coords`; es erscheint unter den Alben als „Weitere Bilder“. Dort steht nur Titel und Jahr, deshalb gehört der Ort in den Bildtitel.
+- **Halloween gehört zu Portrait.** Besonders kreative Bilder daraus können per Tag `creative` zusätzlich in Creative erscheinen.
+- **Creative ist für die Fotoinitiative** und bis zu den ersten Bildern ausgeblendet (`"published": false`). Beim Einblenden: `published` auf `true`, Hero-Favorit setzen, „Creative“ in die Beschreibungen von `index.html` und `collections.html` aufnehmen (je zweimal).
+- **Wildlife** bleibt eine kleine Auswahl getaggter Bilder aus den Alben; der Demo-Bär ist gestrichen.

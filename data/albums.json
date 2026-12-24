@@ -2,12 +2,12 @@
   "collections": [
     {
       "id": "landscape",
-      "name": "Landscape",
+      "name": "Landscape & Travel",
       "order": 1,
       "published": true,
       "layout": "albums",
       "groupByYear": true,
-      "text": "Berge, Küsten und raues Wetter – meine Reisen von Schottland bis Seoul, am liebsten früh am Morgen oder zur blauen Stunde.",
+      "text": "Berge, Küsten und raues Wetter – mal ein Morgen an einem Fotospot, mal zwei Wochen unterwegs.",
       "cover": "seoul-2026/01",
       "heroFavorites": [
         { "image": "seoul-2026/02", "focus": [50, 50] },
@@ -29,7 +29,7 @@
       "name": "Automotive",
       "order": 2,
       "published": true,
-      "text": "Motorräder und Autos, meist in und um Stuttgart – meine eigenen und die von Freunden.",
+      "text": "Motorräder und ab und zu ein Auto, meist in und um Stuttgart – meine eigenen und die von Freunden.",
       "cover": null,
       "heroFavorites": [
         { "image": "rs660-2026/01", "focus": [50, 50] }
@@ -38,9 +38,9 @@
     {
       "id": "wildlife",
       "name": "Wildlife",
-      "order": 3,
+      "order": 5,
       "published": true,
-      "text": "Tiere, die mir unterwegs vor die Linse laufen – in freier Natur und im Wildpark.",
+      "text": "Tiere, die mir unterwegs vor die Linse laufen.",
       "cover": null,
       "heroFavorites": [
         { "image": "scotland-2024/04", "focus": [50, 40] }
@@ -51,7 +51,7 @@
       "name": "Portrait",
       "order": 4,
       "published": true,
-      "text": "Menschen vor der Kamera – bisher vor allem Hochzeiten von Freunden.",
+      "text": "Menschen vor der Kamera – von Hochzeiten bis zu Halloween-Porträts.",
       "cover": null,
       "heroFavorites": [
         { "image": "wedding-1-2026/01", "focus": [50, 50] },
@@ -61,14 +61,11 @@
     {
       "id": "creative",
       "name": "Creative",
-      "order": 5,
-      "published": true,
-      "text": "Ideen und Experimente abseits der klassischen Fotografie.",
+      "order": 3,
+      "published": false,
+      "text": "Ideen und Experimente, viele davon aus der Fotoinitiative.",
       "cover": null,
-      "heroFavorites": [
-        { "image": "halloween-2023/02", "focus": [50, 50] },
-        { "image": "halloween-2023/01", "focus": [50, 50] }
-      ]
+      "heroFavorites": []
     }
   ],
 
@@ -667,7 +664,7 @@
       "id": "halloween-2023",
       "kind": "shoot",
       "name": "Halloween",
-      "collection": "creative",
+      "collection": "portrait",
       "year": 2023,
       "coords": null,
       "text": "Ein Halloween-Shooting mit Licht, Schatten und ein paar Requisiten.",
@@ -699,8 +696,7 @@
         { "id": "07", "file": "southern-germany-autumn-2023-07.webp", "width": 1920, "height": 2400, "title": "Steg über dem Bach", "alt": "Wildbach fließt über bemooste Felsen voller Herbstlaub, oben ein Holzsteg", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 25.1, "aperture": 8, "shutter": "4", "iso": 200, "film": null, "source": "file" } },
         { "id": "08", "file": "southern-germany-autumn-2023-08.webp", "width": 1920, "height": 2400, "title": "Laub auf Moos", "alt": "Bach umspült bemooste Steine, auf denen orangefarbenes Ahornlaub liegt", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 25.4, "aperture": 8, "shutter": "2.5", "iso": 400, "film": null, "source": "file" } },
         { "id": "09", "file": "southern-germany-autumn-2023-09.webp", "width": 1601, "height": 2400, "title": "Alte Mühle", "alt": "Holzmühle mit Wasserrad an einem Bach, eingerahmt von unscharfem Herbstlaub", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 25.1, "aperture": 2.8, "shutter": "1/100", "iso": 100, "film": null, "source": "file" } },
-        { "id": "10", "file": "southern-germany-autumn-2023-10.webp", "width": 1800, "height": 2400, "title": "Waldweg von oben", "alt": "Senkrechtes Luftbild eines geschwungenen Wegs durch Nadelwald mit orangen Lärchen im Nebel", "exif": { "camera": "DJI Mavic Air 2", "lens": "24.0 mm f/2.8", "focal": 4.5, "aperture": 2.8, "shutter": "1/40", "iso": 100, "film": null, "source": "file" } },
-        { "id": "03", "file": "southern-germany-autumn-2023-03.webp", "width": 2400, "height": 1600, "title": "Bär im Wolf- und Bärenpark", "alt": "Braunbär blickt in die Kamera", "tags": ["wildlife"], "demo": 433 }
+        { "id": "10", "file": "southern-germany-autumn-2023-10.webp", "width": 1800, "height": 2400, "title": "Waldweg von oben", "alt": "Senkrechtes Luftbild eines geschwungenen Wegs durch Nadelwald mit orangen Lärchen im Nebel", "exif": { "camera": "DJI Mavic Air 2", "lens": "24.0 mm f/2.8", "focal": 4.5, "aperture": 2.8, "shutter": "1/40", "iso": 100, "film": null, "source": "file" } }
       ]
     },
     {
