@@ -1,0 +1,40 @@
+/* Fehlerseite (404.html): Höhenlinien am Rand, Text und Links links */
+
+.notfound {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 85svh;
+  overflow: hidden;
+}
+.notfound .page-head { position: relative; margin: 0 0 var(--space-l); max-width: 34rem; }
+
+.notfound__contours {
+  position: absolute;
+  top: 50%;
+  right: -8rem;
+  width: min(60rem, 75vw);
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: var(--hairline);
+  opacity: 0.28;
+  pointer-events: none;
+}
+.notfound__contours path { vector-effect: non-scaling-stroke; }
+
+.notfound__links {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 47.99rem) {
+  .notfound__contours { top: 0; right: -45vw; width: 130vw; transform: none; opacity: 0.2; }
+  .notfound__links { flex-direction: column; }
+}
