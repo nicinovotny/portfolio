@@ -198,8 +198,7 @@ Die alte Adresse `nicinovotny.github.io/portfolio/` leitet danach automatisch au
 
 ## 5. Checkliste vor dem „richtigen“ Start
 
-- [ ] Eigene Bilder überall eingefügt (kein `"demo"` mehr in `albums.json`)
-- [ ] Dann: `<link rel="preconnect" href="https://fastly.picsum.photos">` aus `index.html`, `entry.html`, `collection.html` und `collections.html` löschen und im Datenschutz den Abschnitt „Demo-Bilder“ entfernen
+- [x] Eigene Bilder überall eingefügt, Verbindung zu picsum und Datenschutz-Abschnitt „Demo-Bilder“ entfernt (25.12.2026)
 - [ ] Pro Collection entscheiden, ob sie sichtbar bleibt (`"published"` in `albums.json`, Richtwert: 2–3 Einträge oder ca. 10 starke Bilder)
 - [ ] Hero-Favoriten pro Collection festlegen (`heroFavorites`, mit Fokuspunkt)
 - [ ] Texte: Einträge und Collections in `albums.json`, Intro und Ort auf der Startseite (`index.html`)

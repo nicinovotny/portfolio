@@ -61,10 +61,12 @@
       "id": "creative",
       "name": "Creative",
       "order": 3,
-      "published": false,
-      "text": "Ideen und Experimente, viele davon aus der Fotoinitiative.",
+      "published": true,
+      "text": "Ideen und Experimente mit Licht, Rauch und Masken.",
       "cover": null,
-      "heroFavorites": []
+      "heroFavorites": [
+        { "image": "halloween-2023/01", "focus": [50, 44], "focusMobile": [50, 50] }
+      ]
     }
   ],
 
@@ -685,13 +687,15 @@
       "collection": "creative",
       "year": 2023,
       "coords": null,
-      "text": "Ein Halloween-Shooting mit Licht, Schatten und ein paar Requisiten.",
+      "text": "Ein Halloween-Shooting mit Kürbiskopf, Neonmaske und farbigem Rauch.",
       "cover": 0,
       "images": [
-        { "id": "01", "file": "halloween-2023-01.webp", "width": 2400, "height": 1600, "title": "Am Ende des Tunnels", "alt": "Zwei Silhouetten am Ende eines dunklen Tunnels", "demo": 209 },
-        { "id": "02", "file": "halloween-2023-02.webp", "width": 2400, "height": 1600, "title": "Lichtkreis", "alt": "Leuchtender Lichtkreis in einem dunklen Raum", "demo": 1079 },
-        { "id": "03", "file": "halloween-2023-03.webp", "width": 1600, "height": 2400, "title": "Geweih und Stoff", "alt": "Geweih mit rotem Stoff vor schwarzem Grund", "demo": 891 },
-        { "id": "04", "file": "halloween-2023-04.webp", "width": 2400, "height": 1600, "title": "Funken", "alt": "Wunderkerze in einer Hand", "demo": 407 }
+        { "id": "01", "file": "halloween-2023-01.webp", "width": 1601, "height": 2400, "title": "Maske im blauen Rauch", "alt": "Person mit Kapuze und leuchtender Neonmaske in dichtem blauem Rauch", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/100", "iso": 3200, "film": null, "source": "file" } },
+        { "id": "02", "file": "halloween-2023-02.webp", "width": 1601, "height": 2400, "title": "Roter Rauch im Wald", "alt": "Gestalt mit Kürbiskopf und schwarzem Mantel zieht roten Rauch durch einen dunklen Herbstwald", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/100", "iso": 1250, "film": null, "source": "file" } },
+        { "id": "03", "file": "halloween-2023-03.webp", "width": 1601, "height": 2400, "title": "Kürbiskopf mit Messer", "alt": "Gestalt mit Kürbiskopf hebt ein Messer, von unten durch eine dunkle Öffnung vor gelbem Laub gesehen", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 45, "aperture": 2.8, "shutter": "1/80", "iso": 1000, "film": null, "source": "file" } },
+        { "id": "04", "file": "halloween-2023-04.webp", "width": 1920, "height": 2400, "title": "Am Seil", "alt": "Person mit leuchtender Neonmaske hält im Wald ein Seil, das zu einer Hand im Vordergrund führt", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 37.3, "aperture": 2.8, "shutter": "1/100", "iso": 1250, "film": null, "source": "file" } },
+        { "id": "05", "file": "halloween-2023-05.webp", "width": 1601, "height": 2400, "title": "Zwischen den Bäumen", "alt": "Gestalt mit Kürbiskopf steht halb verdeckt zwischen dunklen Bäumen", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/100", "iso": 1250, "film": null, "source": "file" } },
+        { "id": "06", "file": "halloween-2023-06.webp", "width": 1601, "height": 2400, "title": "Geist mit Sonnenbrille", "alt": "Als Geist verkleidete Person mit Sonnenbrille hebt im blauen Licht eine grüne Flasche über einem Tisch voller Becher", "exif": { "camera": "Sony α7R III", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/100", "iso": 4000, "film": null, "source": "file" } }
       ]
     },
     {
