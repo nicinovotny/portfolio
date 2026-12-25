@@ -150,6 +150,25 @@
       ]
     },
     {
+      "id": "wedding-1-2026",
+      "kind": "shoot",
+      "name": "Jan & Meike",
+      "collection": "portrait",
+      "year": 2026,
+      "coords": null,
+      "text": "Eine Hochzeit im Freundeskreis – zwischen offiziellen Bildern und den Augenblicken, die keiner geplant hat.",
+      "cover": 0,
+      "images": [
+        { "id": "01", "file": "wedding-1-2026-01.webp", "width": 2400, "height": 1600, "medium": true, "title": "Vor dem Torbogen", "alt": "Brautpaar an einem roten VW Corrado vor einem alten steinernen Torbogen", "exif": { "camera": "Sony α7 IV", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/1000", "iso": 80, "film": null, "source": "file" } },
+        { "id": "02", "file": "wedding-1-2026-02.webp", "width": 2400, "height": 1600, "title": "An der alten Mauer", "alt": "Brautpaar umarmt sich mit Brautstrauß auf einer Wiese vor einer Steinmauer", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 70, "aperture": 4, "shutter": "1/500", "iso": 200, "film": null, "source": "file" } },
+        { "id": "03", "file": "wedding-1-2026-03.webp", "width": 1600, "height": 2400, "title": "Strauß in der Luft", "alt": "Bräutigam hebt die Braut hoch, sie streckt den Brautstrauß in die Höhe", "exif": { "camera": "Sony α7 IV", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 42.5, "aperture": 2.8, "shutter": "1/500", "iso": 80, "film": null, "source": "file" } },
+        { "id": "04", "file": "wedding-1-2026-04.webp", "width": 1600, "height": 2400, "title": "Stirn an Stirn", "alt": "Brautpaar mit geschlossenen Augen, Stirn an Stirn, ihre Hand auf seiner Brust", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 70, "aperture": 4, "shutter": "1/400", "iso": 100, "film": null, "source": "file" } },
+        { "id": "05", "file": "wedding-1-2026-05.webp", "width": 1920, "height": 2400, "title": "Auf Händen getragen", "alt": "Bräutigam trägt die lachende Braut über das Kopfsteinpflaster", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 85, "aperture": 4, "shutter": "1/400", "iso": 200, "film": null, "source": "file" } },
+        { "id": "06", "file": "wedding-1-2026-06.webp", "width": 1920, "height": 2400, "title": "Blick zurück", "alt": "Braut blickt lächelnd über die Schulter, Hand in Hand mit dem Bräutigam", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 200, "aperture": 4, "shutter": "1/400", "iso": 125, "film": null, "source": "file" } },
+        { "id": "07", "file": "wedding-1-2026-07.webp", "width": 1600, "height": 2400, "title": "Zwischen den Blüten", "alt": "Brautpaar Nase an Nase, vorne unscharfe Blüten", "exif": { "camera": "Sony α7 IV", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/200", "iso": 80, "film": null, "source": "file" } }
+      ]
+    },
+    {
       "id": "bernese-oberland-2026",
       "kind": "trip",
       "name": "Berner Oberland",
@@ -176,25 +195,6 @@
         { "id": "11", "file": "bernese-oberland-2026-11.webp", "width": 2400, "height": 1600, "title": "Lauterbrunnen in der Dämmerung", "alt": "Weg hinunter nach Lauterbrunnen mit Kirche, rechts der Staubbachfall, rosa Abendhimmel", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 24, "aperture": 8, "shutter": "1/400", "iso": 1250, "film": null, "source": "file" } },
         { "id": "12", "file": "bernese-oberland-2026-12.webp", "width": 1600, "height": 2400, "title": "Kochen am Pass", "alt": "Mann kocht im Gegenlicht an einem Campingtisch über dem Tal", "tags": ["portrait"], "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 28.6, "aperture": 8, "shutter": "1/500", "iso": 250, "film": null, "source": "file" } },
         { "id": "13", "file": "bernese-oberland-2026-13.webp", "width": 1600, "height": 2400, "title": "Unterwegs vor dem Eiger", "alt": "Wanderer mit rotem Rucksack und Kamera vor dem Eiger", "tags": ["portrait"], "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 31.9, "aperture": 5.6, "shutter": "1/500", "iso": 100, "film": null, "source": "file" } }
-      ]
-    },
-    {
-      "id": "wedding-1-2026",
-      "kind": "shoot",
-      "name": "Jan & Meike",
-      "collection": "portrait",
-      "year": 2026,
-      "coords": null,
-      "text": "Eine Hochzeit im Freundeskreis – zwischen offiziellen Bildern und den Augenblicken, die keiner geplant hat.",
-      "cover": 0,
-      "images": [
-        { "id": "01", "file": "wedding-1-2026-01.webp", "width": 2400, "height": 1600, "medium": true, "title": "Vor dem Torbogen", "alt": "Brautpaar an einem roten VW Corrado vor einem alten steinernen Torbogen", "exif": { "camera": "Sony α7 IV", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/1000", "iso": 80, "film": null, "source": "file" } },
-        { "id": "02", "file": "wedding-1-2026-02.webp", "width": 2400, "height": 1600, "title": "An der alten Mauer", "alt": "Brautpaar umarmt sich mit Brautstrauß auf einer Wiese vor einer Steinmauer", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 70, "aperture": 4, "shutter": "1/500", "iso": 200, "film": null, "source": "file" } },
-        { "id": "03", "file": "wedding-1-2026-03.webp", "width": 1600, "height": 2400, "title": "Strauß in der Luft", "alt": "Bräutigam hebt die Braut hoch, sie streckt den Brautstrauß in die Höhe", "exif": { "camera": "Sony α7 IV", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 42.5, "aperture": 2.8, "shutter": "1/500", "iso": 80, "film": null, "source": "file" } },
-        { "id": "04", "file": "wedding-1-2026-04.webp", "width": 1600, "height": 2400, "title": "Stirn an Stirn", "alt": "Brautpaar mit geschlossenen Augen, Stirn an Stirn, ihre Hand auf seiner Brust", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 70, "aperture": 4, "shutter": "1/400", "iso": 100, "film": null, "source": "file" } },
-        { "id": "05", "file": "wedding-1-2026-05.webp", "width": 1920, "height": 2400, "title": "Auf Händen getragen", "alt": "Bräutigam trägt die lachende Braut über das Kopfsteinpflaster", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 85, "aperture": 4, "shutter": "1/400", "iso": 200, "film": null, "source": "file" } },
-        { "id": "06", "file": "wedding-1-2026-06.webp", "width": 1920, "height": 2400, "title": "Blick zurück", "alt": "Braut blickt lächelnd über die Schulter, Hand in Hand mit dem Bräutigam", "exif": { "camera": "Sony α7 V", "lens": "FE 70-200mm F4 G OSS", "focal": 200, "aperture": 4, "shutter": "1/400", "iso": 125, "film": null, "source": "file" } },
-        { "id": "07", "file": "wedding-1-2026-07.webp", "width": 1600, "height": 2400, "title": "Zwischen den Blüten", "alt": "Brautpaar Nase an Nase, vorne unscharfe Blüten", "exif": { "camera": "Sony α7 IV", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 70, "aperture": 2.8, "shutter": "1/200", "iso": 80, "film": null, "source": "file" } }
       ]
     },
     {

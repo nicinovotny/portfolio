@@ -103,6 +103,12 @@ Festlegungen hier haben Vorrang vor dem Projektbriefing.
 - **Zoom in der Großansicht:** Ist das Bild mit zwei Fingern aufgezogen (Zoom über 1,1), verschiebt ein Finger den Ausschnitt (macht der Browser, `.lightbox.is-zoomed`). Blättern per Wisch und Schließen per Tipp daneben sind so lange aus; Pfeile und „Schließen“ funktionieren weiter. Zurückgezoomt ist alles wie vorher.
 - **Offen:** Content-Security-Policy.
 
+## Bedienung (25.12.2026)
+- **„Zurück“ schließt die Großansicht**, statt die Seite zu verlassen (`js/lightbox.js`). Öffnen legt einen Schritt mit gleicher Adresse in den Verlauf (`history.state.lightbox` = Bildnummer), Schließen per Knopf, Esc oder Tipp daneben nimmt ihn wieder heraus. Danach ist das zuletzt gezeigte Bild im Blick. Führt ein Link aus der Großansicht auf eine andere Seite, öffnet „Zurück“ wieder dasselbe Bild. Ausnahme `&bild=…` (Seite öffnet direkt mit Bild): kein eigener Schritt, „Zurück“ führt dorthin, wo man herkam. Hat der Browser die Wischgeste schon selbst gezeigt (`hasUAVisualTransition`), entfällt die Schließen-Animation.
+- **Kopfzeile am Handy** (bis 47.99rem, Desktop und Tablet unverändert): verschwindet beim Runterscrollen, erscheint beim Hochscrollen als feste Leiste mit deckendem Grund und Haarlinie (kein Glas). `js/nav.js` setzt `.is-pinned` / `.is-shown`. Bewegt werden nur Name, Knopf und Hintergrund: Ein `transform` auf der Kopfzeile selbst würde das Vollbild-Menü einsperren.
+- **Kontakt:** „Schreib mir“ (E-Mail, kein Formular) in der Fußzeile aller Seiten und unter dem Einleitungstext von „Über mich“, dort mit sichtbarer Adresse zum Kopieren. Adresse wie im Impressum als Zeichencodes. Fußzeile am Handy: Links in einer Zeile, darunter der Name.
+- **People beginnt mit der Hochzeit:** `wedding-1-2026` steht in `albums.json` vor `bernese-oberland-2026`. Innerhalb eines Jahres bestimmt die Reihenfolge der Datei, was in der Bildwand zuerst kommt.
+
 ## Albumseite (15.10.2026)
 - Kopf zweispaltig: links Label (Album-Nr. + Koordinaten) und Titel in Geist 200, rechts Kurztext, Steckbrief in Mono (Land · Region · Bilder) und „Zurück zur Karte“ (→ `karte.html?ort=<id>`) / „Alle Alben“
 - Galerie als Bildzeilen gleicher Höhe (wie Flickr/Google Fotos): Bilder werden nie beschnitten, Hoch- und Querformate mischen sich. Zeilenumbruch rechnet `js/album.js`, die Breiten verteilt CSS (`flex-grow` = Seitenverhältnis). Unter 560 px ein Bild pro Zeile. Darunter dezent Nummer + Titel.

@@ -3,6 +3,9 @@
 // Schließen dorthin zurück – so bleibt klar, wo man in der Galerie ist.
 // Bei reduzierter Bewegung wird nur umgeschaltet.
 //
+// „Zurück“ (Browser, Wischgeste am Handy) schließt die Großansicht, statt die Seite zu verlassen: Beim Öffnen
+// kommt ein Schritt in den Verlauf (gleiche Adresse), beim Schließen verschwindet er wieder.
+//
 // Neben dem Bild (breit) bzw. per i-Knopf darunter (schmal): Titel, Herkunft („TRIP · SEOUL · 2026 →“),
 // Aufnahmedaten und Tag-Chips. Angezeigt wird nur, was in albums.json steht.
 // Das Markup erzeugt dieses Modul selbst, damit jede Seite (Eintrag, Collection) dieselbe Großansicht hat.
@@ -122,6 +125,7 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
   let drag = null;       // laufende Wischbewegung
   let loadId = 0;        // verhindert, dass ein langsam geladenes Bild ein neueres überschreibt
   let infoOpen = false;  // schmale Bildschirme: Aufnahmedaten eingeblendet?
+  let inHistory = false; // liegt für die offene Großansicht ein Schritt im Verlauf?
 
   ui.total.textContent = `/ ${pad2(images.length)}`;
   ui.prev.hidden = ui.next.hidden = images.length < 2;
@@ -262,10 +266,53 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
     return Promise.race([decoded, new Promise((resolve) => setTimeout(resolve, 800))]);
   }
 
+  // ---------- Verlauf: „Zurück“ schließt die Großansicht ----------
+
+  const historyIndex = () => {
+    const index = history.state?.lightbox;
+    return Number.isInteger(index) && images[index] ? index : null;
+  };
+
+  function pushHistory(index) {
+    // Beim Zurückgehen soll der Browser nicht an die alte Stelle scrollen: close() holt das zuletzt gezeigte Bild
+    // ins Blickfeld. Gilt nur für diesen einen Schritt, danach übernimmt wieder der Browser.
+    history.scrollRestoration = 'manual';
+    history.pushState({ ...history.state, lightbox: index }, '');
+    history.scrollRestoration = 'auto';
+    inHistory = true;
+  }
+
+  /** Geschlossen per Knopf, Esc oder Tipp daneben: den eigenen Schritt wieder aus dem Verlauf nehmen */
+  function leaveHistory() {
+    if (!inHistory) return;
+    inHistory = false;
+    history.back();
+  }
+
+  addEventListener('popstate', (event) => {
+    const index = historyIndex();
+    if (index !== null) {   // „Vorwärts“ nach dem Schließen: Bild wieder zeigen
+      if (!dialog.open) open(index, { push: false });
+      inHistory = dialog.open;
+      return;
+    }
+    inHistory = false;
+    setTimeout(() => { if (historyIndex() === null) history.scrollRestoration = 'auto'; }, 100);
+    // Hat der Browser den Wechsel schon selbst gezeigt (Wischgeste), nicht noch einmal animieren
+    if (dialog.open) close({ instant: event.hasUAVisualTransition });
+  });
+
+  // Link in der Großansicht (Herkunft, Tag): aktuelles Bild merken, damit „Zurück“ wieder genau dort landet
+  dialog.addEventListener('click', (event) => {
+    if (inHistory && event.target.closest('a')) history.replaceState({ ...history.state, lightbox: current }, '');
+  });
+
   // ---------- Öffnen / Schließen ----------
 
-  function open(index) {
+  /** push: false, wenn die Seite direkt mit diesem Bild öffnet – „Zurück“ führt dann dorthin, wo man herkam */
+  function open(index, { push = true } = {}) {
     if (dialog.open) return;
+    if (push) pushHistory(index);
     document.documentElement.classList.add('has-lightbox');
     dialog.showModal();
     ui.close.focus({ preventScroll: true });   // nicht jeder Browser setzt den Fokus in den Dialog
@@ -291,9 +338,10 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
       .fromTo(ui.chrome, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0.35);
   }
 
-  async function close() {
+  async function close({ instant = false } = {}) {
     if (!dialog.open || closing) return;
     closing = true;
+    leaveHistory();
     session++;
     drag = null;
     const thumb = thumbs(current).img;
@@ -303,7 +351,7 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
     const rect = thumb.getBoundingClientRect();
     if (rect.top < 0 || rect.bottom > innerHeight) thumb.scrollIntoView({ block: 'center' });
 
-    if (animated) {
+    if (animated && !instant) {
       gsap.killTweensOf([ui.img, ui.backdrop, ui.chrome]);
       gsap.set(ui.img, { x: 0, y: 0, scale: 1, autoAlpha: 1 });
       const from = ui.img.getBoundingClientRect();
@@ -318,6 +366,7 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
   }
 
   function cleanup() {
+    leaveHistory();   // falls der Browser den Dialog selbst geschlossen hat, ohne close()
     loadId++;
     session++;
     drag = null;
@@ -371,7 +420,7 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
 
   // ---------- Bedienung ----------
 
-  ui.close.addEventListener('click', close);
+  ui.close.addEventListener('click', () => close());
   ui.prev.addEventListener('click', () => go(-1));
   ui.next.addEventListener('click', () => go(1));
   ui.backdrop.addEventListener('click', () => { if (!isZoomed()) close(); });
@@ -467,6 +516,16 @@ export function createLightbox({ images, thumbs, collections = [], currentEntryI
   // Fenstergröße geändert: Platz für die Aufnahmedaten neu berechnen, Bild neu einpassen
   new ResizeObserver(() => { if (dialog.open) fit(current); }).observe(ui.stage);
   wideQuery.addEventListener('change', () => { if (dialog.open) updateInfoSpace(); });
+
+  // Zurück von einer anderen Seite, auf die ein Link in der Großansicht führte: dasselbe Bild wieder öffnen
+  if (historyIndex() !== null) {
+    requestAnimationFrame(() => {
+      const index = historyIndex();   // inzwischen schon weiter zurückgegangen? Dann nichts öffnen
+      if (index === null || dialog.open) return;
+      open(index, { push: false });
+      inHistory = true;
+    });
+  }
 
   return { open, close };
 }

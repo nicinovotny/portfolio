@@ -203,7 +203,7 @@ function openRequested(ref, frames, items, lightbox) {
   const index = frames.findIndex(({ entry, image }) => imageRef(entry, image) === ref);
   if (index === -1) return;
   items[index].figure.scrollIntoView({ block: 'center' });
-  requestAnimationFrame(() => lightbox.open(index));
+  requestAnimationFrame(() => lightbox.open(index, { push: false }));
 }
 
 // ---------- Nächste Collection ----------

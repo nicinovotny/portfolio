@@ -186,6 +186,37 @@ a:hover { color: var(--color-accent); }
 
   .menu-toggle { display: block; }
 
+  /* Beim Hochscrollen als feste Leiste (js/nav.js). Bewegt werden nur Name, Knopf und Hintergrund: Ein transform
+     auf der Kopfzeile selbst würde das Vollbild-Menü darin einsperren. Kein Glas, deckender Grund. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: -8px calc(var(--gutter) * -1);
+    background: var(--color-bg);
+    border-bottom: var(--hairline) solid var(--color-hairline);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .site-header.is-pinned { position: fixed; top: 8px; pointer-events: none; }
+  .site-header.is-pinned::before,
+  .site-header.is-pinned .site-name,
+  .site-header.is-pinned .menu-toggle {
+    transform: translateY(-64px);
+  }
+  /* Erst ab dem ersten Erscheinen animieren – beim Festmachen würde die Leiste sonst kurz aufblitzen */
+  .site-header.is-animated::before,
+  .site-header.is-animated .site-name,
+  .site-header.is-animated .menu-toggle { transition: transform var(--duration-medium) var(--ease-out); }
+  .site-header.is-pinned::before { opacity: 1; }
+  .site-header.is-shown,
+  .site-header.is-pinned:focus-within { pointer-events: auto; }
+  .site-header.is-shown::before,
+  .site-header.is-shown .site-name,
+  .site-header.is-shown .menu-toggle,
+  .site-header.is-pinned:focus-within::before,
+  .site-header.is-pinned:focus-within .site-name,
+  .site-header.is-pinned:focus-within .menu-toggle { transform: none; }
+
   .site-nav {
     position: fixed;
     inset: 0;
@@ -273,6 +304,12 @@ main {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0 var(--space-l);
+}
+
+/* Handy: Links in einer Zeile, darunter der Name – nebeneinander brechen die drei Links um */
+@media (max-width: 47.99rem) {
+  .site-footer { flex-direction: column-reverse; align-items: flex-start; }
+  .site-footer__links { justify-content: flex-start; gap: 0 var(--space-m); }
 }
 
 /* ---------- Rechtstexte (impressum.html) ---------- */

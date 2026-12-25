@@ -40,6 +40,19 @@
   font-size: 1.0625rem;
 }
 
+/* Kontakt: Link und Adresse zum Kopieren */
+.about-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-m);
+}
+.about-contact__address {
+  color: var(--color-text-2);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
 /* Steckbrief in Mono, wie die Readouts der Karte */
 .about-facts {
   display: grid;
