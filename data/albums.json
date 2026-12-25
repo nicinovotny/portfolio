@@ -62,7 +62,7 @@
       "name": "Creative",
       "order": 3,
       "published": true,
-      "text": "Ideen und Experimente mit Licht, Rauch und Masken.",
+      "text": "Freie Projekte und Experimente – alles, was in keine andere Schublade passt.",
       "cover": null,
       "heroFavorites": [
         { "image": "halloween-2023/01", "focus": [50, 44], "focusMobile": [50, 50] }
@@ -86,6 +86,23 @@
   },
 
   "entries": [
+    {
+      "id": "skatepark-2026",
+      "kind": "shoot",
+      "name": "Skatepark",
+      "collection": "creative",
+      "year": 2026,
+      "date": "2026-11-02",
+      "coords": null,
+      "text": "BMX, Scooter und Skateboard in einer Skatehalle voller Graffiti.",
+      "cover": 0,
+      "images": [
+        { "id": "01", "file": "skatepark-2026-01.webp", "width": 1600, "height": 2400, "title": "Über dem Brett", "alt": "Skater springt mit fliegenden Haaren über seinem Board, dahinter eine Halle voller Graffiti", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 25.1, "aperture": 4.5, "shutter": "1/800", "iso": 4000, "film": null, "source": "file" } },
+        { "id": "02", "file": "skatepark-2026-02.webp", "width": 1600, "height": 2400, "title": "Auf der Stange", "alt": "BMX-Fahrer rutscht mit dem Rad über ein Geländer, sein Schatten liegt auf dem Beton", "exif": { "camera": "Sony α7 V", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 14, "aperture": 2.8, "shutter": "1/1600", "iso": 10000, "film": null, "source": "file" } },
+        { "id": "03", "file": "skatepark-2026-03.webp", "width": 1600, "height": 2400, "title": "Scooter unterm Dach", "alt": "Scooter-Fahrer hoch in der Luft unter einem gewölbten Wellblechdach", "exif": { "camera": "Sony α7 V", "lens": "14-24mm F2.8 DG DN Art 019", "focal": 15, "aperture": 2.8, "shutter": "1/1600", "iso": 10000, "film": null, "source": "file" } },
+        { "id": "04", "file": "skatepark-2026-04.webp", "width": 1600, "height": 2400, "title": "Eine Hand am Lenker", "alt": "BMX-Fahrer springt durch die Skatehalle und hält den Lenker nur mit einer Hand", "exif": { "camera": "Sony α7 V", "lens": "24-70mm F2.8 DG DN Art 019", "focal": 29.5, "aperture": 2.8, "shutter": "1/2000", "iso": 10000, "film": null, "source": "file" } }
+      ]
+    },
     {
       "id": "seoul-2026",
       "kind": "trip",
