@@ -845,6 +845,18 @@ async function check() {
     if (collection.published && !collection.heroFavorites?.length) warnings.push(`${where}: keine Hero-Favoriten – erscheint nicht im Hero der Startseite.`);
   }
 
+  // „Selected“: jede Zeile muss auf ein vorhandenes Bild zeigen, keins doppelt
+  const selected = data.selected?.images ?? [];
+  for (const [index, ref] of selected.entries()) {
+    if (!imageExists(ref)) errors.push(`Selected: Bild „${ref}“ gibt es nicht.`);
+    if (selected.indexOf(ref) !== index) warnings.push(`Selected: Bild „${ref}“ steht doppelt in der Liste.`);
+  }
+  // Vorschau auf der Startseite und Titelbild der Kachel: vorhanden und auch wirklich in der Auswahl
+  for (const ref of [data.selected?.cover, ...(data.selected?.preview ?? [])].filter(Boolean)) {
+    if (!imageExists(ref)) errors.push(`Selected: Vorschaubild „${ref}“ gibt es nicht.`);
+    else if (!selected.includes(ref)) warnings.push(`Selected: Vorschaubild „${ref}“ steht nicht in der Auswahl.`);
+  }
+
   for (const { entry, image } of coverImages(data)) {
     if (!image.medium) warnings.push(`Titelbild ${entry.id}/${image.id}: Zwischengröße fehlt, am Handy unscharf (node tools/images.mjs covers).`);
   }

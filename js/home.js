@@ -1,15 +1,16 @@
-// Startseite (Mockup A2), vier Abschnitte:
+// Startseite (Mockup A2), fünf Abschnitte:
 //   1. Hero: ein Bild pro veröffentlichter Collection (Landscape zuerst) aus ihren Hero-Favoriten.
 //      Welcher Favorit gezeigt wird, wechselt jede Stunde – für alle Besucher gleich, nichts wird gespeichert.
 //      Bildwechsel: langsame Überblendung + leichte „Kamerafahrt“ (Zoom 1.08 → 1); die Fortschrittslinie
 //      ist zugleich der Taktgeber: ist sie voll, kommt die nächste Collection.
 //   2. Persönliches Intro mit Zahlen aus albums.json
-//   3. Collections als Index: Liste links, Bildfenster rechts (Handy: Bild je Zeile)
-//   4. Die drei neuesten Alben + Kartenstreifen
+//   3. Selected: Reihe aus drei Bildern der Auswahl
+//   4. Collections als Index: Liste links, Bildfenster rechts (Handy: Bild je Zeile)
+//   5. Die drei neuesten Alben + Kartenstreifen
 
 import {
   collectionUrl, coverAttrs, entryUrl, getCollectionCover, getCollectionEntries, getCollectionFrames, getCollections, getCover,
-  getEntries, getHeroCollections, getMapEntries, getNewestEntries, hasOwnPage, imageAttrs,
+  getEntries, getHeroCollections, getMapEntries, getNewestEntries, getSelected, hasOwnPage, imageAttrs,
 } from './data.js';
 import { formatCollectionCounts, nameWithYear, pad2 } from './format.js';
 import { contourPath, seedOf } from './contours.js';
@@ -56,6 +57,7 @@ const pausedBy = new Set(); // Gründe für eine Pause: 'user', 'focus', 'offscr
 initHero();
 setupReveal();
 initIntro();
+initSelected();
 initCollections();
 initRecent();
 
@@ -445,7 +447,41 @@ async function initIntro() {
 }
 
 // =====================================================================
-// 3. Collections als Index mit Bildfenster
+// 3. Selected
+// =====================================================================
+
+/** Drei Bilder nebeneinander, gleich hoch und unbeschnitten; am Handy das erste über die ganze Breite (css/home.css) */
+async function initSelected() {
+  const section = document.querySelector('[data-home-selected]');
+  try {
+    const { images, preview } = await getSelected();
+    if (!images.length) { section.hidden = true; return; }
+    section.querySelector('[data-home-selected-count]').textContent = images.length === 1 ? 'Ansehen' : `Alle ${images.length} Bilder`;
+
+    const ratios = preview.map(({ image }) => image.width / image.height);
+    const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
+    const rest = total - ratios[0];   // am Handy teilen sich die übrigen Bilder die zweite Zeile
+    section.querySelector('[data-home-selected-row]').replaceChildren(...preview.map(({ entry, image }, index) => {
+      const frame = document.createElement('span');
+      frame.className = 'home-selected__item';
+      frame.style.setProperty('--ratio', ratios[index]);
+      const img = document.createElement('img');
+      img.loading = 'lazy';      // vor src setzen, sonst lädt das Bild sofort
+      img.decoding = 'async';
+      const share = (part) => `${(part * 100).toFixed(1)}vw`;
+      img.sizes = `(max-width: 47.99rem) ${index ? share(ratios[index] / rest) : '100vw'}, ${share(ratios[index] / total)}`;
+      Object.assign(img, imageAttrs(entry, image), { alt: '' });   // dekorativ: der Link heißt „Selected ansehen“
+      frame.append(img);
+      return frame;
+    }));
+  } catch (error) {
+    console.error(error);
+    section.hidden = true;
+  }
+}
+
+// =====================================================================
+// 4. Collections als Index mit Bildfenster
 // =====================================================================
 
 // Bildfenster rechts nur auf breiten Bildschirmen – darunter hat jede Zeile ihr eigenes Bild (css/home.css)
@@ -564,7 +600,7 @@ function setupIndex(list, data) {
 }
 
 // =====================================================================
-// 4. Zuletzt + Kartenstreifen
+// 5. Zuletzt + Kartenstreifen
 // =====================================================================
 
 async function initRecent() {

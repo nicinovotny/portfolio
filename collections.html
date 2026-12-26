@@ -45,6 +45,7 @@
     <a class="site-name" href="./">Nicolas Novotny</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
     <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+      <a href="selected.html">Selected</a>
       <a href="collections.html">Collections</a>
       <a href="karte.html">Karte</a>
       <a href="ueber-mich.html">Über mich</a>
@@ -65,6 +66,15 @@
       <p class="label">Portfolio <span class="label__dash">—</span> <span data-collections-count></span></p>
       <h1 class="page-title">Collections</h1>
     </div>
+    <!-- Selected: breite Kachel vor den Collections, bewusst ohne Ziffer (Bild, Text und Anzahl aus albums.json, "selected") -->
+    <a class="selected-feature" href="selected.html" data-selected-feature>
+      <div class="selected-feature__image" data-selected-image></div>
+      <div class="selected-feature__panel">
+        <h2 class="selected-feature__name">Selected</h2>
+        <p class="selected-feature__text" data-selected-text>&nbsp;</p>
+        <span class="selected-feature__count label" data-selected-count>&nbsp;</span>
+      </div>
+    </a>
     <!-- Wird aus data/albums.json befüllt: eine große Zeile pro veröffentlichter Collection -->
     <ol class="collection-list" data-collections></ol>
   </main>

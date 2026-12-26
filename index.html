@@ -52,6 +52,7 @@
     <a class="site-name" href="./">Nicolas Novotny</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
     <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+      <a href="selected.html">Selected</a>
       <a href="collections.html">Collections</a>
       <a href="karte.html">Karte</a>
       <a href="ueber-mich.html">Über mich</a>
@@ -130,6 +131,15 @@
           <a class="line-link" href="ueber-mich.html">Mehr über mich</a>
         </div>
       </div>
+    </section>
+
+    <!-- Selected: drei Bilder aus der Auswahl in einer Reihe gleicher Höhe, ganze Reihe ist ein Link (albums.json, "selected") -->
+    <section class="home-section" aria-labelledby="selected-title" data-home-selected>
+      <div class="home-section__head" data-reveal>
+        <h2 class="home-section__title" id="selected-title">Selected</h2>
+        <a class="home-section__more label" href="selected.html"><span data-home-selected-count>Alle Bilder</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="home-selected" href="selected.html" aria-label="Selected ansehen" data-home-selected-row data-reveal></a>
     </section>
 
     <!-- Collections als Index: links die Liste, rechts ein festes Bildfenster, das beim Überfahren wechselt

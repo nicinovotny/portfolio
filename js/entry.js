@@ -10,7 +10,7 @@ import {
   hasOwnPage, imageUrl, regionPath, shareImageUrl, shareUrl,
 } from './data.js';
 import { KIND_LABELS, formatCoords, formatWhen, nameWithYear, pad2 } from './format.js';
-import { createGalleryItem, justifyGallery, loadGalleryImage } from './gallery.js';
+import { createGalleryItem, justifyGallery, layoutStrip } from './gallery.js';
 import { createLightbox } from './lightbox.js';
 import { applyScrim } from './scrim.js';
 
@@ -278,38 +278,12 @@ function renderGallery(entry) {
   justifyGallery(el.gallery, items);
 }
 
-// ---------- Shoot: Bildstrecke ----------
+// ---------- Shoot: Bildstrecke (js/gallery.js) ----------
 
-/**
- * Großzügige Bildstrecke im Magazin-Stil, damit auch 3–5 Bilder hochwertig wirken:
- * Querformate stehen einzeln und groß, zwei aufeinanderfolgende Hochformate teilen sich eine Zeile.
- * Die Größen regelt css/entry.css (höchstens ca. 86 % der Fensterhöhe, nie beschnitten).
- */
 function renderStrip(entry) {
   items = entry.images.map((image, index) => createGalleryItem(entry, image, index));
   el.gallery.classList.replace('gallery', 'strip');
-
-  const rows = [];
-  for (let i = 0; i < items.length; i++) {
-    const pair = items[i].ratio < 1 && items[i + 1]?.ratio < 1;
-    rows.push(pair ? [items[i], items[++i]] : [items[i]]);
-  }
-
-  el.gallery.replaceChildren(...rows.map((row) => {
-    const rowEl = document.createElement('div');
-    rowEl.className = 'strip__row';
-    rowEl.setAttribute('role', 'none');
-    rowEl.style.setProperty('--row-ratio', row.reduce((sum, item) => sum + item.ratio, 0));
-    rowEl.style.setProperty('--row-gaps', row.length - 1);
-    rowEl.append(...row.map((item) => item.figure));
-    return rowEl;
-  }));
-
-  // Anzeigebreite erst nach dem Layout bekannt → passende Größe aus dem srcset
-  const updateSizes = () => items.forEach(({ img, button }) => { img.sizes = `${Math.ceil(button.clientWidth) || 1200}px`; });
-  updateSizes();
-  items.forEach(loadGalleryImage);
-  new ResizeObserver(updateSizes).observe(el.gallery);
+  layoutStrip(el.gallery, items);
 }
 
 // ---------- Voriger / nächster Eintrag ----------

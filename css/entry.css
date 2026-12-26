@@ -270,32 +270,6 @@
   .entry-stage__nav-link:not(.entry-stage__nav-link--next) .label { order: -1; }   /* „← 15 Name“ links */
 }
 
-/* ---------- Shoot: Bildstrecke ---------- */
-/* Magazin-Look mit viel Luft: Jede Zeile (ein Querformat oder zwei Hochformate) wird so breit, dass ihre
-   Höhe höchstens --strip-height erreicht – nie breiter als der Inhalt, nie beschnitten. */
-.strip {
-  --strip-gap: clamp(0.75rem, 1.6vw, 1.5rem);
-  --strip-height: 86svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(3rem, 7vw, 6.5rem);
-}
-
-.strip__row {
-  display: flex;
-  gap: var(--strip-gap);
-  width: min(100%, calc(var(--row-ratio) * var(--strip-height) + var(--row-gaps) * var(--strip-gap)));
-}
-
-/* Bildunterschrift links unter dem Bild, wie in einem Bildband */
-.strip .gallery__caption { padding-top: 14px; }
-
-@media (max-width: 34.99rem) {
-  .strip__row { flex-direction: column; width: 100%; gap: clamp(3rem, 7vw, 6.5rem); }
-  .strip__row .gallery__item { flex: none; }
-}
-
 /* ---------- Voriger / nächster Eintrag ---------- */
 .entry-pager {
   display: grid;

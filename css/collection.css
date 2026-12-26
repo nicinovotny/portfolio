@@ -60,17 +60,6 @@
 
 .collection-empty { padding: var(--space-xl) 0; }
 
-/* ---------- Frames ---------- */
-.frame-caption { display: flex; flex-direction: column; gap: 6px; }
-.frame-caption .label { padding-top: 0; }
-.frame-caption__origin {
-  align-self: flex-start;
-  padding: 4px 0;
-  color: var(--color-text-2);
-  transition: color var(--duration-fast) ease;
-}
-.frame-caption__origin:hover { color: var(--color-accent); }
-
 /* ---------- Nächste Collection ---------- */
 .collection-pager {
   display: flex;
@@ -103,6 +92,11 @@
   font-weight: 200;
   letter-spacing: -0.03em;
   line-height: 1;
+}
+
+/* Ohne „Alle Collections“ daneben („Selected“): bleibt rechts */
+@media (min-width: 48rem) {
+  .collection-pager__next:only-child { margin-left: auto; }
 }
 
 /* Nicht gefunden: nur der Kopf */

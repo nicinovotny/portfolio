@@ -52,13 +52,15 @@ export function formatAlbums(data) {
   if (data.collections) {
     parts.push(`  "collections": [\n${data.collections.map((c) => block(c, 4, ['heroFavorites'])).join(',\n')}\n  ]`);
   }
+  // Auswahl für selected.html: ein Bild pro Zeile, damit sich Bilder leicht tauschen und umsortieren lassen
+  if (data.selected) parts.push(`  "selected": ${block(data.selected, 2, ['images']).trimStart()}`);
   if (data.regions) parts.push(`  "regions": ${regionsBlock(data.regions)}`);
   if (data.entries) {
     parts.push(`  "entries": [\n${data.entries.map((e) => block(e, 4, ['images'])).join(',\n')}\n  ]`);
   }
   // unbekannte Felder oben in der Datei nicht verlieren
   for (const [key, value] of Object.entries(data)) {
-    if (!['collections', 'regions', 'entries'].includes(key)) parts.push(`  ${JSON.stringify(key)}: ${JSON.stringify(value, null, 2).replace(/\n/g, '\n  ')}`);
+    if (!['collections', 'selected', 'regions', 'entries'].includes(key)) parts.push(`  ${JSON.stringify(key)}: ${JSON.stringify(value, null, 2).replace(/\n/g, '\n  ')}`);
   }
   return `{\n${parts.join(',\n\n')}\n}\n`;
 }

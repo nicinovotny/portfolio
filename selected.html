@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selected – Nicolas Novotny</title>
+  <meta name="description" content="Selected: eine kleine Auswahl der Fotografien von Nicolas Novotny – Landschaft, Motorräder, Menschen und Kreatives.">
+  <meta name="theme-color" content="#0B0D0E">
+  <!-- Vorschau beim Teilen (WhatsApp, iMessage, Slack …). Adressen müssen hier vollständig sein. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nicolas Novotny">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Selected – Nicolas Novotny">
+  <meta property="og:description" content="Selected: eine kleine Auswahl der Fotografien von Nicolas Novotny – Landschaft, Motorräder, Menschen und Kreatives.">
+  <meta property="og:url" content="https://nicolasnovotny.de/selected.html">
+  <meta property="og:image" content="https://nicolasnovotny.de/images/share/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Steilklippen von Neist Point mit Leuchtturm unter rosa Abendwolken">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Seiten beim Überfahren eines Links vorab aufbauen (Chrome/Edge), damit der Wechsel sofort da ist -->
+  <script type="speculationrules">
+    { "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+  </script>
+  <!-- Seitenübergänge schon hier erlauben: Stünde das nur in base.css, bricht Chrome sie ab, solange die Datei noch lädt -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/collection.css">
+  <link rel="stylesheet" href="css/lightbox.css">
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/transitions.js"></script>
+  <!-- Daten und alle Module sofort mitladen, statt sie nacheinander zu entdecken (schnellerer Aufbau) -->
+  <link rel="preload" href="data/albums.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="js/data.js">
+  <link rel="modulepreload" href="js/format.js">
+  <link rel="modulepreload" href="js/gallery.js">
+  <link rel="modulepreload" href="js/lightbox.js">
+  <script type="module" src="js/selected.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <!-- Kopfzeile: auf allen Seiten identisch -->
+  <header class="site-header">
+    <a class="site-name" href="./">Nicolas Novotny</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
+    <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+      <a href="selected.html">Selected</a>
+      <a href="collections.html">Collections</a>
+      <a href="karte.html">Karte</a>
+      <a href="ueber-mich.html">Über mich</a>
+      <span class="site-nav__divider" aria-hidden="true"></span>
+      <span class="site-nav__social">
+        <a class="site-nav__icon" href="https://www.instagram.com/nici.novotny/" aria-label="Instagram" target="_blank" rel="me noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+        </a>
+        <a class="site-nav__icon" href="https://www.linkedin.com/in/nicolas-novotny/" aria-label="LinkedIn" target="_blank" rel="me noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+        </a>
+      </span>
+    </nav>
+  </header>
+
+  <!-- Auswahl und Text stehen in data/albums.json unter "selected" -->
+  <main id="inhalt" class="page collection" data-selected>
+    <header class="collection-head">
+      <h1 class="collection-head__title">Selected</h1>
+      <div class="collection-head__meta">
+        <p class="collection-head__text" data-selected-text></p>
+        <p class="collection-head__readout label" data-selected-readout></p>
+      </div>
+    </header>
+
+    <!-- Bildstrecke setzt js/selected.js ein -->
+    <div class="strip" data-selected-strip role="list" aria-label="Bilder"></div>
+
+    <nav class="collection-pager" aria-label="Weiter">
+      <a class="collection-pager__next" href="collections.html">
+        <span class="label">Alle Bilder <span aria-hidden="true">→</span></span>
+        <span class="collection-pager__name">Collections</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- Großansicht (Lightbox): Markup erzeugt js/lightbox.js -->
+
+  <footer class="site-footer">
+    <span class="label label--quiet">© 2026 Nicolas Novotny</span>
+    <span class="site-footer__links">
+      <a class="label label--quiet" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#110;&#105;&#99;&#111;&#108;&#97;&#115;&#46;&#110;&#111;&#118;&#111;&#116;&#110;&#121;&#50;&#48;&#56;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Schreib mir</a>
+      <a class="label label--quiet" href="impressum.html">Impressum</a>
+      <a class="label label--quiet" href="impressum.html#datenschutz">Datenschutz</a>
+    </span>
+  </footer>
+</body>
+</html>

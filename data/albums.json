@@ -70,6 +70,33 @@
     }
   ],
 
+  "selected": {
+    "text": "Die Bilder, die mir am meisten bedeuten.",
+    "cover": "iceland-2025/10",
+    "preview": ["iceland-2025/04", "iceland-2021/05", "halloween-2023/01"],
+    "images": [
+      "zermatt-2025/06",
+      "iceland-2021/05",
+      "lofoten-2024/09",
+      "seiser-alm-2024/05",
+      "scotland-2024/04",
+      "gran-canaria-2024/02",
+      "gran-canaria-2024/04",
+      "motorcycles-friends-2026/01",
+      "faroe-2024/07",
+      "seoul-2026/16",
+      "halloween-2023/01",
+      "rs660-2026/01",
+      "eibsee-winter-2023/07",
+      "wedding-1-2026/03",
+      "skatepark-2026/01",
+      "iceland-2025/04",
+      "saxon-switzerland-2025/01",
+      "iceland-2025/10",
+      "lofoten-2024/10"
+    ]
+  },
+
   "regions": {
     "europe":          { "name": "Europa" },
     "asia":            { "name": "Asien" },

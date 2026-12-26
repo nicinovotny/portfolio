@@ -1,10 +1,11 @@
 // Galerie in Bildzeilen gleicher Höhe (wie Flickr/Google Fotos): Bilder werden nie beschnitten,
 // Hoch- und Querformate mischen sich. Genutzt von der Eintragsseite (Trips) und der Collection-Seite (Frames).
+// Dazu die Bildstrecke (layoutStrip) für „Selected“ und Shoots mit eigener Seite: wenige Bilder, groß und mit viel Luft.
 // Den Zeilenumbruch rechnet dieses Modul, die Breiten verteilt CSS (flex-grow = Seitenverhältnis,
 // css/entry.css bzw. css/collection.css: .gallery, .gallery__row, .gallery__item).
 
-import { imageAttrs } from './data.js';
-import { pad2 } from './format.js';
+import { entryUrl, hasOwnPage, imageAttrs } from './data.js';
+import { nameWithYear, pad2 } from './format.js';
 
 /**
  * Ein Bild mit Knopf zur Großansicht und Bildunterschrift.
@@ -44,6 +45,27 @@ export function createGalleryItem(entry, image, index, caption = null) {
 
   figure.append(button, figcaption);
   return { figure, button, img, ratio, attrs };
+}
+
+/**
+ * Bildunterschrift mit Herkunft (Bildwand, „Selected“): Titel, darunter der Eintrag – mit Link, wenn er eine eigene
+ * Seite hat („Island · 2021 →“), sonst als Text („Aprilia Tuono 660 · 2022“; bei Frames nur das Jahr)
+ */
+export function originCaption({ entry, image }) {
+  const wrap = document.createElement('span');
+  wrap.className = 'frame-caption';
+  wrap.append(Object.assign(document.createElement('span'), { textContent: image.title ?? '' }));
+  if (hasOwnPage(entry)) {
+    wrap.append(Object.assign(document.createElement('a'), {
+      className: 'frame-caption__origin label',
+      href: entryUrl(entry, image),
+      textContent: `${nameWithYear(entry)} →`,
+    }));
+  } else {
+    const origin = entry.kind === 'frame' ? String(entry.year ?? '') : nameWithYear(entry);
+    if (origin) wrap.append(Object.assign(document.createElement('span'), { className: 'label label--quiet', textContent: origin }));
+  }
+  return wrap;
 }
 
 /** Bildquelle setzen; weich einblenden, sobald geladen (css: .gallery__open img.is-loaded) */
@@ -139,4 +161,35 @@ export function justifyGallery(container, items) {
   layout();
   items.forEach(loadGalleryImage);
   new ResizeObserver(layout).observe(container);
+}
+
+/**
+ * Großzügige Bildstrecke im Magazin-Stil, damit auch wenige Bilder hochwertig wirken:
+ * Querformate stehen einzeln und groß, zwei aufeinanderfolgende Hochformate teilen sich eine Zeile.
+ * Die Größen regelt css/gallery.css (höchstens ca. 86 % der Fensterhöhe, nie beschnitten).
+ * @param container  .strip-Element
+ * @param items      Ergebnisse von createGalleryItem
+ */
+export function layoutStrip(container, items) {
+  const rows = [];
+  for (let i = 0; i < items.length; i++) {
+    const pair = items[i].ratio < 1 && items[i + 1]?.ratio < 1;
+    rows.push(pair ? [items[i], items[++i]] : [items[i]]);
+  }
+
+  container.replaceChildren(...rows.map((row) => {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'strip__row';
+    rowEl.setAttribute('role', 'none');
+    rowEl.style.setProperty('--row-ratio', row.reduce((sum, item) => sum + item.ratio, 0));
+    rowEl.style.setProperty('--row-gaps', row.length - 1);
+    rowEl.append(...row.map((item) => item.figure));
+    return rowEl;
+  }));
+
+  // Anzeigebreite erst nach dem Layout bekannt → passende Größe aus dem srcset
+  const updateSizes = () => items.forEach(({ img, button }) => { img.sizes = `${Math.ceil(button.clientWidth) || 1200}px`; });
+  updateSizes();
+  items.forEach(loadGalleryImage);
+  new ResizeObserver(updateSizes).observe(container);
 }

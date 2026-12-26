@@ -3,6 +3,7 @@
 //
 // Aufbau von albums.json:
 //   collections – Landscape, Automotive, … (Reihenfolge über "order", sichtbar über "published")
+//   selected    – Auswahl für die Seite „Selected“ (Text und Liste der Bilder in Anzeigereihenfolge)
 //   regions     – Gliederung der Karte (Europa → Mitteleuropa → Deutschland …)
 //   entries     – Trips, Shoots und Frames ("kind"), jeweils mit Heimat-Collection und Bildern
 // Bilder werden überall als "<entryId>/<imageId>" referenziert, z. B. "seoul-2026/01".
@@ -172,6 +173,26 @@ export async function getHeroCollections() {
     if (favorites.length) result.push({ collection, favorites });
   }
   return result;
+}
+
+/**
+ * Auswahl für „Selected“: { text, images, preview, cover }, Bilder jeweils als { entry, image }.
+ *   images  – alle Bilder in der Reihenfolge von albums.json
+ *   preview – Bildreihe der Startseite (ohne Angabe die ersten drei)
+ *   cover   – breite Kachel über der Collections-Übersicht (ohne Angabe das erste)
+ */
+export async function getSelected() {
+  const { selected = {} } = await loadData();
+  const resolve = async (refs = []) => (await Promise.all(refs.map(resolveImage))).filter(Boolean);
+  const [images, preview, [cover]] = await Promise.all([
+    resolve(selected.images), resolve(selected.preview), resolve(selected.cover ? [selected.cover] : []),
+  ]);
+  return {
+    text: selected.text ?? '',
+    images,
+    preview: preview.length ? preview : images.slice(0, 3),
+    cover: cover ?? images[0] ?? null,
+  };
 }
 
 /** Einträge, die auf der Karte erscheinen: alle mit Koordinaten (in der Regel Trips). */

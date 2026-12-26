@@ -102,6 +102,31 @@ Der Hero zeigt pro Collection ein Bild aus ihren `heroFavorites` und wechselt je
 
 `focus` ist der Punkt (x %, y %), der beim Beschneiden sichtbar bleibt. `focusMobile` gilt auf dem Handy; das ist wichtig bei Hochformaten. Collections ohne Favoriten fehlen im Hero.
 
+### Seite „Selected“: Bilder tauschen oder umsortieren
+
+In `data/albums.json` steht oben die Liste `"selected"`:
+
+```json
+"selected": {
+  "text": "Die Bilder, die mir am meisten bedeuten.",
+  "cover": "iceland-2025/10",
+  "preview": ["iceland-2025/04", "iceland-2021/05", "halloween-2023/01"],
+  "images": [
+    "zermatt-2025/06",
+    "iceland-2021/05",
+    "lofoten-2024/09"
+  ]
+}
+```
+
+- Jede Zeile ist ein Bild: Eintrag, Schrägstrich, Bildnummer. Die Reihenfolge der Zeilen ist die Reihenfolge auf der Seite.
+- Zum Tauschen die Zeile ersetzen, zum Umsortieren verschieben. Nach jeder Zeile außer der letzten steht ein Komma.
+- Zwei Hochformate direkt hintereinander stehen nebeneinander, alles andere steht einzeln.
+- Anzahl und Jahre im Kopf der Seite passen sich von selbst an.
+- `cover` ist das breite Bild über den Collections, am besten ein Querformat, das oben und unten etwas Beschnitt verträgt.
+- `preview` sind die drei Bilder auf der Startseite. Am besten sieht ein Querformat gefolgt von zwei Hochformaten aus.
+- Nimmst du ein Bild aus der Liste, das auch in `cover` oder `preview` steht, dort ebenfalls ersetzen.
+
 ### Von Hand exportieren (ohne Werkzeug)
 
 Pro Bild **zwei Dateien** mit demselben Namen, die kleine mit dem Zusatz `-1200`:

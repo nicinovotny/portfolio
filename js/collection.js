@@ -7,10 +7,10 @@
 // auf Einträge ohne eigene Seite). Zum Schluss: nächste Collection (mit Umlauf) und Übersicht.
 
 import {
-  OVERVIEW_URL, collectionUrl, entryUrl, getCollectionEntries, getCollectionFrames, getCollections, hasAlbums, hasOwnPage, imageRef,
+  OVERVIEW_URL, collectionUrl, getCollectionEntries, getCollectionFrames, getCollections, hasAlbums, imageRef,
 } from './data.js';
-import { KIND_ORDER, KIND_PLURALS as PLURAL, formatCollectionCounts, nameWithYear, pad2 } from './format.js';
-import { createGalleryItem, justifyGallery } from './gallery.js';
+import { KIND_ORDER, KIND_PLURALS as PLURAL, formatCollectionCounts, pad2 } from './format.js';
+import { createGalleryItem, justifyGallery, originCaption } from './gallery.js';
 import { createLightbox } from './lightbox.js';
 import { createTile } from './tiles.js';
 
@@ -161,27 +161,6 @@ function yearGroups(list, grid) {
 
 // ---------- Bildwand ----------
 
-/**
- * Bildunterschrift: Titel, darunter die Herkunft – mit Link, wenn der Eintrag eine eigene Seite hat
- * („Island · 2021 →“), sonst als Text („Aprilia Tuono 660 · 2022“; bei Frames nur das Jahr)
- */
-function frameCaption({ entry, image }) {
-  const wrap = document.createElement('span');
-  wrap.className = 'frame-caption';
-  wrap.append(Object.assign(document.createElement('span'), { textContent: image.title ?? '' }));
-  if (hasOwnPage(entry)) {
-    wrap.append(Object.assign(document.createElement('a'), {
-      className: 'frame-caption__origin label',
-      href: entryUrl(entry, image),
-      textContent: `${nameWithYear(entry)} →`,
-    }));
-  } else {
-    const origin = entry.kind === 'frame' ? String(entry.year ?? '') : nameWithYear(entry);
-    if (origin) wrap.append(Object.assign(document.createElement('span'), { className: 'label label--quiet', textContent: origin }));
-  }
-  return wrap;
-}
-
 /** Bildwand: die ganze Seite ohne Überschrift; bei Alben-Collections ein Abschnitt „Weitere Bilder“ unter den Kacheln */
 function renderFrames(frames, wall = false) {
   if (!frames.length) return [];
@@ -192,7 +171,7 @@ function renderFrames(frames, wall = false) {
   gallery.setAttribute('aria-label', 'Bilder');
   wrap.append(gallery);
 
-  const items = frames.map((frame, index) => createGalleryItem(frame.entry, frame.image, index, frameCaption(frame)));
+  const items = frames.map((frame, index) => createGalleryItem(frame.entry, frame.image, index, originCaption(frame)));
   justifyGallery(gallery, items);
   return items;
 }
