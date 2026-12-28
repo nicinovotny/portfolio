@@ -205,7 +205,7 @@
       "country": "Schweiz",
       "region": "switzerland",
       "coords": { "lat": 46.69, "lon": 7.86 },
-      "text": "Rund um Interlaken: Gletscher, Wasserfälle und Täler, die so steil sind, dass die Sonne im Winter nur Stunden bleibt.",
+      "text": "Rund um Interlaken: Passstraßen, Gletscherseen und das Lauterbrunnental mit seinen Wasserfällen.",
       "shareY": 50,
       "cover": 3,
       "images": [
@@ -318,7 +318,7 @@
       "country": "Island",
       "region": "iceland",
       "coords": { "lat": 64.25, "lon": -15.21 },
-      "text": "Der Südosten rund um Höfn: Gletscherzungen, schwarze Strände und Berge, die direkt aus dem Meer steigen.",
+      "text": "Von Snæfellsnes bis zum Vestrahorn: Schneestürme, schwarze Strände und Polarlicht über den Dünen.",
       "shareY": 50,
       "cover": 0,
       "images": [
@@ -376,7 +376,7 @@
       "country": "Schweiz",
       "region": "switzerland",
       "coords": { "lat": 46.02, "lon": 7.75 },
-      "text": "Am Fuß des Matterhorns: Viertausender, Gletscher und Bergseen, in denen sich die Gipfel spiegeln.",
+      "text": "Erst Lauterbrunnen und der Eiger, dann das Matterhorn, vom Abendrot bis zum letzten Licht am Gipfel.",
       "shareY": 50,
       "cover": 5,
       "images": [
@@ -537,7 +537,7 @@
       "country": "Norwegen",
       "region": "norway",
       "coords": { "lat": 68.2, "lon": 13.9 },
-      "text": "Granitgipfel, die direkt aus dem Nordmeer steigen. Im Winter blaue Stunden, die den halben Tag dauern.",
+      "text": "Granitgipfel, die direkt aus dem Nordmeer steigen. Im Herbst rote Rorbuer im Sturmlicht und nachts die ersten Polarlichter.",
       "shareY": 50,
       "cover": 0,
       "images": [
