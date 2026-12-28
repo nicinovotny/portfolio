@@ -339,7 +339,7 @@ Ablauf pro Bild:
 
 ## 14. Hinweise
 
-- **Hochzeiten:** Hochzeiten von Freunden, Einwilligung des Paars liegt vor. Bei gut erkennbaren Gästen im Zweifel Bilder ohne Gäste wählen.
+- **Hochzeiten:** nur mit Einwilligung des Paars. Bei gut erkennbaren Gästen im Zweifel Bilder ohne Gäste wählen.
 - **Wildpark-Bilder:** als Wildpark kennzeichnen (`WOLF- UND BÄRENPARK`), nicht als freie Wildbahn.
 - **Idee für später, nicht umsetzen:** Equipment-Zeitleiste auf „Über mich“ (Kameras verlinkt auf die Einträge, die damit entstanden sind).
 - Offene Designfrage: Art-Labels englisch (TRIP / SHOOT / FRAME) oder deutsch. **Standard: Englisch.**
@@ -420,8 +420,8 @@ Kamera nur zur Orientierung, verbindlich sind später die EXIF-Daten.
 |---|---|---|---|---|---|---|
 | `motorcycles-friends-2026` | Motorräder · Freunde | shoot | automotive | 2026 | neu | kleines Shooting |
 | `bergen-2026` | Bergen & Hardangerfjord | trip | landscape | 2026 | erweitern | umbenennen |
-| `wedding-1-2026` | Hochzeit | shoot | portrait | 2026 | neu | Freunde, Einwilligung liegt vor |
-| `wedding-2-2026` | Hochzeit | shoot | portrait | 2026 | neu | Freunde, Einwilligung liegt vor |
+| `wedding-1-2026` | Hochzeit | shoot | portrait | 2026 | neu | |
+| `wedding-2-2026` | Hochzeit | shoot | portrait | 2026 | neu | |
 | `bernese-oberland-2026` | Berner Oberland | trip | landscape | 2026 | vorhanden | Interlaken |
 | `seoul-2026` | Seoul | trip | landscape | 2026 | vorhanden | September |
 

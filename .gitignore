@@ -6,3 +6,5 @@ desktop.ini
 # Eingangsordner für neue Bilder: Originale nicht hochladen
 images/_eingang/*
 !images/_eingang/LIESMICH.md
+# Private Notizen (Namen, Einverständnisse): nur lokal
+docs/privat.md

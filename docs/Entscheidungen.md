@@ -326,7 +326,7 @@ Nici: kurzes Einfrieren und schwarze Bühne beim Öffnen eines Eintrags. Gefunde
 - „Zuletzt“ auf der Startseite zeigt nur Alben – eine Kachel verspricht eine Seite.
 - Wildlife: getaggt `iceland-2021/08` (Papageientaucher), `stockholm-2021/05` (Möwe), `scotland-2024/04` (Highland-Rind), dazu der Demo-Bär – 4 Bilder.
 - Wildlife-Hero (und damit Titelbild der Collection): Highland-Rind `scotland-2024/04`, Fokus 50/40 – statt des Demo-Bären, der nur noch in der Bildwand steht.
-- Hochzeiten nach dem Paar benannt (Nici): `wedding-1-2026` = „Jan & Meike“ (früher im Jahr), `wedding-2-2026` = „Joelle & Luca“. IDs bleiben.
+- Hochzeiten nach dem Paar benannt (Nici), `wedding-1-2026` ist die frühere im Jahr. IDs bleiben.
 
 ### Struktur nach Schwerpunkten (24.12.2026)
 - Nici fotografiert hauptsächlich Landschaft (vom einzelnen Fotospot bis zwei Wochen Reise), dazu viel Motorräder, zuletzt Kreatives bei der Fotoinitiative, Porträts (Hochzeiten, Halloween) und Tiere nebenbei. Die fünf Collections bleiben.
